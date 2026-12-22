@@ -2,6 +2,10 @@
 
 공연 공지에 나온 장소와 시간을 서울 지도에서 확인한다. V0는 홍대 행사 안내와 을지로 기록 재생을 제공하는 단일 앱 기준선이다.
 
+[V1A 실험 기록](docs/v1-baseline.md) · [회차별 결과](results/summary/runs.csv)
+
+현재 기본 Compose 프로젝트는 `scene-native`(18080), 실험은 `scene-bench`(18081)다. 기존 V0(8080)와 볼륨을 공유하지 않는다.
+
 ## 성공 조건
 
 - 지도를 이동해도 행사 안내에는 홍대 여섯 곳이 모두 남는다.
@@ -12,7 +16,7 @@
 
 ## 실행과 종료
 
-JDK 21과 Docker Compose v2 이상, 실행 중인 Docker 엔진이 필요하다. 첫 빌드는 Gradle, Maven Central, npm, Docker Hub에 접속한다. Node 설치는 필요 없다. ARM Mac에서는 amd64 컨테이너 실행을 지원하는 엔진을 사용한다.
+JDK 21과 Docker Compose v2 이상, 실행 중인 Docker 엔진이 필요하다. 첫 빌드는 Gradle, Maven Central, npm, Docker Hub에 접속한다. Node 설치는 필요 없다. 현재 브랜치는 PostgreSQL 17.12와 PostGIS 3.6.4를 네이티브로 빌드한다. 첫 DB 빌드는 Debian과 PGDG 보관 저장소에도 접속한다.
 
 이 Mac처럼 OrbStack에 기본 Docker 소켓이 없으면 같은 셸에서 먼저 다음을 실행한다.
 
@@ -27,18 +31,18 @@ export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 ./gradlew clean build
 docker compose up -d --build --wait
 docker compose ps
-curl -fsS http://127.0.0.1:8080/actuator/health
+curl -fsS http://127.0.0.1:18080/actuator/health
 ```
 
-[지도 열기](http://127.0.0.1:8080) · WebGL을 지원하는 브라우저에서 핀이나 목록을 선택한다. 을지로 시간 재생에서 시각과 공연 유형을 바꾸거나 지도를 이동한다. 행사 전체 보기로 중심을 복원한다. 표시 시각은 Asia/Seoul이다.
+[지도 열기](http://127.0.0.1:18080) · WebGL을 지원하는 브라우저에서 핀이나 목록을 선택한다. 을지로 시간 재생에서 시각과 공연 유형을 바꾸거나 지도를 이동한다. 행사 전체 보기로 중심을 복원한다. 표시 시각은 Asia/Seoul이다.
 
 종료는 `docker compose down`으로 한다. DB는 이름 있는 볼륨에 보존된다. 최초 빈 DB에서만 표본을 적재한다. 기본 비밀번호는 로컬 예시값이다. DB 포트는 호스트에 공개하지 않으며 앱은 루프백에만 바인딩한다.
 
 ## API와 정확성
 
 ```sh
-curl -fsS 'http://127.0.0.1:8080/api/v1/events/lcd85/guide'
-curl -fsS 'http://127.0.0.1:8080/api/v1/map?bbox=126.98,37.55,127.00,37.57&at=2026-12-12T11:00:00Z&kind=ALL'
+curl -fsS 'http://127.0.0.1:18080/api/v1/events/lcd85/guide'
+curl -fsS 'http://127.0.0.1:18080/api/v1/map?bbox=126.98,37.55,127.00,37.57&at=2026-12-12T11:00:00Z&kind=ALL'
 ./gradlew test --rerun-tasks
 ```
 
@@ -53,6 +57,30 @@ curl -fsS 'http://127.0.0.1:8080/api/v1/map?bbox=126.98,37.55,127.00,37.57&at=20
 - [멜론매거진](https://www.melon.com/musicstory/informView.htm?mstorySeq=17366)과 [Indiego](https://www.indiego.co.kr/events/1778-%EB%9D%BC%ED%81%B4%EB%8D%B0)의 홍대 행사 대표 시각으로 개별 무대 시간을 추정하지 않는다.
 - [RA](https://ra.co/events/2597536)와 [Indiego](https://www.indiego.co.kr/events/1987-soar-%E5%8D%B5)의 을지로 축제(acs,kr)는 팝업과 공연으로 구분한다.
 - 배경은 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 제공이다. [타일 사용 정책](https://operations.osmfoundation.org/policies/tiles/)에 따라 화면 표시용으로만 사용한다. 외부 타일이 차단돼도 앱에 포함된 MapLibre GL JS 5.15.0과 로컬 핀·목록을 사용할 수 있다.
+
+## 로컬 V1A 재현
+
+빌드 후 저장소 루트에서 실행한다. 부하 시험에는 Python 3, k6 1.4.2가 필요하다. 브라우저 진단에는 Node, Playwright Core 1.66.1과 Chrome이 필요하다. 프로젝트 내부 JDK를 쓰면 `JAVA_HOME`을 해당 JDK 경로로 지정한다.
+
+```sh
+bench/up.sh 1
+python3 bench/check.py sample
+bench/seed.sh 10000 500 731
+python3 bench/run.py
+```
+
+k6가 PATH에 없으면 `K6=.local/k6-v1.4.2-macos-arm64/k6 python3 bench/run.py`를 사용한다. 중단 기준에 닿으면 다음 부하로 올리지 않는다. 원인을 확인한 뒤 아래 진단을 별도로 수행한다.
+
+```sh
+bench/probe.sh
+npm install --prefix .local --no-save playwright-core@1.66.1
+NODE_PATH="$PWD/.local/node_modules" node bench/browser.cjs
+# run.py가 출력한 해당 회차 경로로 대체한다.
+python3 bench/summarize.py results/raw/YYYYMMDD-HHMMSS
+docker compose -f bench/compose.yaml down
+```
+
+요약 명령은 results/summary 파일을 갱신하므로 다른 실험과 섞지 않는다. 앱 세 개는 `bench/up.sh 3`, 원복은 `bench/up.sh 1`이다. 전환 전 요청을 멈추고 전환 후 상태 확인을 기다린다. 측정은 단일 앱에서 진행했다.
 
 ## V0 검증 기록과 한계
 

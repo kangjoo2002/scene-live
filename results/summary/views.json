@@ -1,0 +1,824 @@
+{
+  "A": [
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a"
+    }
+  ],
+  "B": [
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a"
+    },
+    {
+      "box": [
+        126.982,
+        37.55,
+        127.002,
+        37.57
+      ],
+      "pins": 182,
+      "slots": 255,
+      "bytes": 67805,
+      "sha256": "f7aeec8b4985537bb845f1cf5e372712b5d7117edf7ff8b83526cef10607e5a0",
+      "pinJ": 0.7889447236180904,
+      "slotJ": 0.7934782608695652,
+      "changed": 42,
+      "common": 157,
+      "union": 199,
+      "commonSlots": 219,
+      "unionSlots": 276
+    },
+    {
+      "box": [
+        126.984,
+        37.55,
+        127.004,
+        37.57
+      ],
+      "pins": 200,
+      "slots": 281,
+      "bytes": 74623,
+      "sha256": "894236a0ed89c349542eef2646d316ddba3f84c2d905046cead3bf26e9609e8a",
+      "pinJ": 0.8365384615384616,
+      "slotJ": 0.8482758620689655,
+      "changed": 34,
+      "common": 174,
+      "union": 208,
+      "commonSlots": 246,
+      "unionSlots": 290
+    },
+    {
+      "box": [
+        126.986,
+        37.55,
+        127.006,
+        37.57
+      ],
+      "pins": 196,
+      "slots": 272,
+      "bytes": 72595,
+      "sha256": "e42691bc1b8a743012ddefca1663c38f939502e27d66f263bd605f8fbb4b1729",
+      "pinJ": 0.8591549295774648,
+      "slotJ": 0.8682432432432432,
+      "changed": 30,
+      "common": 183,
+      "union": 213,
+      "commonSlots": 257,
+      "unionSlots": 296
+    },
+    {
+      "box": [
+        126.988,
+        37.55,
+        127.008,
+        37.57
+      ],
+      "pins": 184,
+      "slots": 256,
+      "bytes": 68258,
+      "sha256": "2c2539cdeae80605f97a961e2102340af1c295e923aedf051cef2fa3d9fe4304",
+      "pinJ": 0.8719211822660099,
+      "slotJ": 0.8790035587188612,
+      "changed": 26,
+      "common": 177,
+      "union": 203,
+      "commonSlots": 247,
+      "unionSlots": 281
+    },
+    {
+      "box": [
+        126.99,
+        37.55,
+        127.01,
+        37.57
+      ],
+      "pins": 175,
+      "slots": 248,
+      "bytes": 65642,
+      "sha256": "2e7ece63b9161cc046f68efc21a67a36e9606b41b0b880e6d0b7fa49b699c407",
+      "pinJ": 0.8131313131313131,
+      "slotJ": 0.8129496402877698,
+      "changed": 37,
+      "common": 161,
+      "union": 198,
+      "commonSlots": 226,
+      "unionSlots": 278
+    },
+    {
+      "box": [
+        126.992,
+        37.55,
+        127.012,
+        37.57
+      ],
+      "pins": 171,
+      "slots": 239,
+      "bytes": 63617,
+      "sha256": "2e7afb1e92f3834230fcd13002955c9a7e9dff878113f0f798e93ca40b6c10b7",
+      "pinJ": 0.7927461139896373,
+      "slotJ": 0.7838827838827839,
+      "changed": 40,
+      "common": 153,
+      "union": 193,
+      "commonSlots": 214,
+      "unionSlots": 273
+    },
+    {
+      "box": [
+        126.994,
+        37.55,
+        127.014,
+        37.57
+      ],
+      "pins": 171,
+      "slots": 233,
+      "bytes": 62682,
+      "sha256": "058406954bd873e9d9871139dc3cca1016173e1bcb5a2ce87c67cdc4492775d0",
+      "pinJ": 0.7905759162303665,
+      "slotJ": 0.7878787878787878,
+      "changed": 40,
+      "common": 151,
+      "union": 191,
+      "commonSlots": 208,
+      "unionSlots": 264
+    },
+    {
+      "box": [
+        126.996,
+        37.55,
+        127.016,
+        37.57
+      ],
+      "pins": 168,
+      "slots": 229,
+      "bytes": 61594,
+      "sha256": "df19e6b3794a88d4499d35a230b48da3e538eed462c56fb582c65a1ad682c54c",
+      "pinJ": 0.8031914893617021,
+      "slotJ": 0.7976653696498055,
+      "changed": 37,
+      "common": 151,
+      "union": 188,
+      "commonSlots": 205,
+      "unionSlots": 257
+    },
+    {
+      "box": [
+        126.998,
+        37.55,
+        127.018,
+        37.57
+      ],
+      "pins": 165,
+      "slots": 221,
+      "bytes": 59889,
+      "sha256": "61deb7ae75c329bc7301c317ff541c30e8fdf123cb9baaf5c23e44573c12d5ab",
+      "pinJ": 0.8397790055248618,
+      "slotJ": 0.8367346938775511,
+      "changed": 29,
+      "common": 152,
+      "union": 181,
+      "commonSlots": 205,
+      "unionSlots": 245
+    },
+    {
+      "box": [
+        127.0,
+        37.55,
+        127.02,
+        37.57
+      ],
+      "pins": 176,
+      "slots": 235,
+      "bytes": 63772,
+      "sha256": "dc73088b956a8ecfb524f4e1120ef912da97936ed45f42314436c3ac6bf1d293",
+      "pinJ": 0.8138297872340425,
+      "slotJ": 0.8313253012048193,
+      "changed": 35,
+      "common": 153,
+      "union": 188,
+      "commonSlots": 207,
+      "unionSlots": 249
+    },
+    {
+      "box": [
+        126.998,
+        37.55,
+        127.018,
+        37.57
+      ],
+      "pins": 165,
+      "slots": 221,
+      "bytes": 59889,
+      "sha256": "61deb7ae75c329bc7301c317ff541c30e8fdf123cb9baaf5c23e44573c12d5ab",
+      "pinJ": 0.8138297872340425,
+      "slotJ": 0.8313253012048193,
+      "changed": 35,
+      "common": 153,
+      "union": 188,
+      "commonSlots": 207,
+      "unionSlots": 249
+    },
+    {
+      "box": [
+        126.996,
+        37.55,
+        127.016,
+        37.57
+      ],
+      "pins": 168,
+      "slots": 229,
+      "bytes": 61594,
+      "sha256": "df19e6b3794a88d4499d35a230b48da3e538eed462c56fb582c65a1ad682c54c",
+      "pinJ": 0.8397790055248618,
+      "slotJ": 0.8367346938775511,
+      "changed": 29,
+      "common": 152,
+      "union": 181,
+      "commonSlots": 205,
+      "unionSlots": 245
+    },
+    {
+      "box": [
+        126.994,
+        37.55,
+        127.014,
+        37.57
+      ],
+      "pins": 171,
+      "slots": 233,
+      "bytes": 62682,
+      "sha256": "058406954bd873e9d9871139dc3cca1016173e1bcb5a2ce87c67cdc4492775d0",
+      "pinJ": 0.8031914893617021,
+      "slotJ": 0.7976653696498055,
+      "changed": 37,
+      "common": 151,
+      "union": 188,
+      "commonSlots": 205,
+      "unionSlots": 257
+    },
+    {
+      "box": [
+        126.992,
+        37.55,
+        127.012,
+        37.57
+      ],
+      "pins": 171,
+      "slots": 239,
+      "bytes": 63617,
+      "sha256": "2e7afb1e92f3834230fcd13002955c9a7e9dff878113f0f798e93ca40b6c10b7",
+      "pinJ": 0.7905759162303665,
+      "slotJ": 0.7878787878787878,
+      "changed": 40,
+      "common": 151,
+      "union": 191,
+      "commonSlots": 208,
+      "unionSlots": 264
+    },
+    {
+      "box": [
+        126.99,
+        37.55,
+        127.01,
+        37.57
+      ],
+      "pins": 175,
+      "slots": 248,
+      "bytes": 65642,
+      "sha256": "2e7ece63b9161cc046f68efc21a67a36e9606b41b0b880e6d0b7fa49b699c407",
+      "pinJ": 0.7927461139896373,
+      "slotJ": 0.7838827838827839,
+      "changed": 40,
+      "common": 153,
+      "union": 193,
+      "commonSlots": 214,
+      "unionSlots": 273
+    },
+    {
+      "box": [
+        126.988,
+        37.55,
+        127.008,
+        37.57
+      ],
+      "pins": 184,
+      "slots": 256,
+      "bytes": 68258,
+      "sha256": "2c2539cdeae80605f97a961e2102340af1c295e923aedf051cef2fa3d9fe4304",
+      "pinJ": 0.8131313131313131,
+      "slotJ": 0.8129496402877698,
+      "changed": 37,
+      "common": 161,
+      "union": 198,
+      "commonSlots": 226,
+      "unionSlots": 278
+    },
+    {
+      "box": [
+        126.986,
+        37.55,
+        127.006,
+        37.57
+      ],
+      "pins": 196,
+      "slots": 272,
+      "bytes": 72595,
+      "sha256": "e42691bc1b8a743012ddefca1663c38f939502e27d66f263bd605f8fbb4b1729",
+      "pinJ": 0.8719211822660099,
+      "slotJ": 0.8790035587188612,
+      "changed": 26,
+      "common": 177,
+      "union": 203,
+      "commonSlots": 247,
+      "unionSlots": 281
+    },
+    {
+      "box": [
+        126.984,
+        37.55,
+        127.004,
+        37.57
+      ],
+      "pins": 200,
+      "slots": 281,
+      "bytes": 74623,
+      "sha256": "894236a0ed89c349542eef2646d316ddba3f84c2d905046cead3bf26e9609e8a",
+      "pinJ": 0.8591549295774648,
+      "slotJ": 0.8682432432432432,
+      "changed": 30,
+      "common": 183,
+      "union": 213,
+      "commonSlots": 257,
+      "unionSlots": 296
+    },
+    {
+      "box": [
+        126.982,
+        37.55,
+        127.002,
+        37.57
+      ],
+      "pins": 182,
+      "slots": 255,
+      "bytes": 67805,
+      "sha256": "f7aeec8b4985537bb845f1cf5e372712b5d7117edf7ff8b83526cef10607e5a0",
+      "pinJ": 0.8365384615384616,
+      "slotJ": 0.8482758620689655,
+      "changed": 34,
+      "common": 174,
+      "union": 208,
+      "commonSlots": 246,
+      "unionSlots": 290
+    }
+  ],
+  "C": [
+    {
+      "box": [
+        126.94,
+        37.49,
+        126.96,
+        37.51
+      ],
+      "pins": 9,
+      "slots": 14,
+      "bytes": 3673,
+      "sha256": "1761ddd83eaecf8d3dd25927081b2a4cd0503ffc02ecc3a4d0b83fc471f3f204"
+    },
+    {
+      "box": [
+        126.9,
+        37.49,
+        126.92,
+        37.51
+      ],
+      "pins": 17,
+      "slots": 21,
+      "bytes": 6031,
+      "sha256": "f4d02ef721e4865f7407f4917eacbc89020f930048bf55b580a150d885c6ac67",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 26,
+      "common": 0,
+      "union": 26,
+      "commonSlots": 0,
+      "unionSlots": 35
+    },
+    {
+      "box": [
+        127.1,
+        37.49,
+        127.12,
+        37.51
+      ],
+      "pins": 14,
+      "slots": 20,
+      "bytes": 5405,
+      "sha256": "4567bc1197aa66bb9fb473d44d122fe69e595870d9d791c75287ae1c990c4822",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 31,
+      "common": 0,
+      "union": 31,
+      "commonSlots": 0,
+      "unionSlots": 41
+    },
+    {
+      "box": [
+        127.06,
+        37.49,
+        127.08,
+        37.51
+      ],
+      "pins": 13,
+      "slots": 16,
+      "bytes": 4613,
+      "sha256": "139617ca8a08343de4b4ab23cc0f8f4628885a06b7d14bbc8515e1685aa79d7a",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 27,
+      "common": 0,
+      "union": 27,
+      "commonSlots": 0,
+      "unionSlots": 36
+    },
+    {
+      "box": [
+        126.82,
+        37.49,
+        126.84,
+        37.51
+      ],
+      "pins": 17,
+      "slots": 23,
+      "bytes": 6355,
+      "sha256": "7703514c7cfa38d33912f239f618c9db94348ff176e6ea8c4328b1cec80138cc",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 30,
+      "common": 0,
+      "union": 30,
+      "commonSlots": 0,
+      "unionSlots": 39
+    },
+    {
+      "box": [
+        126.98,
+        37.49,
+        127.0,
+        37.51
+      ],
+      "pins": 22,
+      "slots": 31,
+      "bytes": 8403,
+      "sha256": "95758e51627ac1a3bf971d926ac0e1d87b63e62153c1ba51428c359e4a8532c9",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 39,
+      "common": 0,
+      "union": 39,
+      "commonSlots": 0,
+      "unionSlots": 54
+    },
+    {
+      "box": [
+        127.02,
+        37.49,
+        127.04,
+        37.51
+      ],
+      "pins": 14,
+      "slots": 22,
+      "bytes": 5726,
+      "sha256": "0db17b3defeb915f87c99d69eafd7d94af373d52c06a0dea5966f85c47d6272e",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 36,
+      "common": 0,
+      "union": 36,
+      "commonSlots": 0,
+      "unionSlots": 53
+    },
+    {
+      "box": [
+        126.86,
+        37.49,
+        126.88,
+        37.51
+      ],
+      "pins": 14,
+      "slots": 18,
+      "bytes": 5093,
+      "sha256": "7f8e17e757c67c051b1a53022256e70d6fdfe1b36a6510f51eadf2691e9a2db9",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 28,
+      "common": 0,
+      "union": 28,
+      "commonSlots": 0,
+      "unionSlots": 40
+    }
+  ],
+  "D": [
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a"
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a",
+      "pinJ": 1.0,
+      "slotJ": 1.0,
+      "changed": 0,
+      "common": 174,
+      "union": 174,
+      "commonSlots": 240,
+      "unionSlots": 240
+    },
+    {
+      "box": [
+        126.94,
+        37.49,
+        126.96,
+        37.51
+      ],
+      "pins": 9,
+      "slots": 14,
+      "bytes": 3673,
+      "sha256": "1761ddd83eaecf8d3dd25927081b2a4cd0503ffc02ecc3a4d0b83fc471f3f204",
+      "pinJ": 0.0,
+      "slotJ": 0.0,
+      "changed": 183,
+      "common": 0,
+      "union": 183,
+      "commonSlots": 0,
+      "unionSlots": 254
+    }
+  ],
+  "E": [
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a"
+    },
+    {
+      "box": [
+        126.97,
+        37.54,
+        127.01,
+        37.58
+      ],
+      "pins": 291,
+      "slots": 407,
+      "bytes": 108527,
+      "sha256": "5a81f2763a0f34fcbe5339be595bba9e60bb17a5010f98091a38e2f1f804dad0",
+      "pinJ": 0.5979381443298969,
+      "slotJ": 0.5896805896805897,
+      "changed": 117,
+      "common": 174,
+      "union": 291,
+      "commonSlots": 240,
+      "unionSlots": 407
+    },
+    {
+      "box": [
+        126.95,
+        37.52,
+        127.03,
+        37.6
+      ],
+      "pins": 573,
+      "slots": 780,
+      "bytes": 211330,
+      "sha256": "41c4bf25062cae9a61c256767c025b4a56db24b5ed2919265761e30b5c37a738",
+      "pinJ": 0.5078534031413613,
+      "slotJ": 0.5217948717948718,
+      "changed": 282,
+      "common": 291,
+      "union": 573,
+      "commonSlots": 407,
+      "unionSlots": 780
+    }
+  ],
+  "F": [
+    {
+      "box": [
+        126.72,
+        37.41,
+        126.74,
+        37.43
+      ],
+      "pins": 0,
+      "slots": 0,
+      "bytes": 39,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "G": [
+    {
+      "box": [
+        126.98,
+        37.55,
+        127.0,
+        37.57
+      ],
+      "pins": 174,
+      "slots": 240,
+      "bytes": 64244,
+      "sha256": "5703ac3e90b22f6fcf74ad1e9335e3fbb7cd5649c95ff48fa058c5b57c596b2a"
+    }
+  ],
+  "W": [
+    {
+      "box": [
+        126.95,
+        37.52,
+        127.03,
+        37.6
+      ],
+      "pins": 573,
+      "slots": 780,
+      "bytes": 211330,
+      "sha256": "41c4bf25062cae9a61c256767c025b4a56db24b5ed2919265761e30b5c37a738"
+    }
+  ],
+  "H": [
+    {
+      "pins": 6,
+      "slots": 0,
+      "bytes": 1491
+    }
+  ]
+}

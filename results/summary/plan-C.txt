@@ -1,0 +1,45 @@
+SELECT p.place_id, p.label, p.address, p.lon, p.lat, p.address_source,
+       s.also_listed_as, e.event_id, e.title, e.local_date, e.primary_source,
+       t.slot_id, t.kind, t.start_inclusive, t.end_exclusive, t.source_url
+FROM places p JOIN stops s USING (place_id) JOIN events e USING (event_id)
+
+    JOIN slots t USING (event_id, place_id)
+    WHERE ST_Intersects(p.location, ST_MakeEnvelope(126.94,37.49,126.96,37.51,4326))
+      AND t.start_inclusive <= TIMESTAMPTZ '2030-01-05 20:00:00+09' AND TIMESTAMPTZ '2030-01-05 20:00:00+09' < t.end_exclusive
+      AND ('ALL' = 'ALL' OR t.kind = 'ALL') ORDER BY p.place_id, t.start_inclusive, t.slot_id;
+Sort  (cost=308.09..308.12 rows=14 width=145) (actual time=0.313..0.313 rows=14 loops=1)
+  Sort Key: p.place_id, t.start_inclusive, t.slot_id
+  Sort Method: quicksort  Memory: 27kB
+  Buffers: shared hit=112
+  ->  Nested Loop  (cost=204.81..307.82 rows=14 width=145) (actual time=0.080..0.309 rows=14 loops=1)
+        Join Filter: (p.place_id = t.place_id)
+        Buffers: shared hit=112
+        ->  Nested Loop  (cost=204.52..301.72 rows=13 width=119) (actual time=0.078..0.286 rows=13 loops=1)
+              Buffers: shared hit=73
+              ->  Hash Join  (cost=204.38..299.60 rows=13 width=83) (actual time=0.076..0.275 rows=13 loops=1)
+                    Hash Cond: (s.place_id = p.place_id)
+                    Buffers: shared hit=47
+                    ->  Seq Scan on stops s  (cost=0.00..82.07 rows=5007 width=30) (actual time=0.001..0.108 rows=5007 loops=1)
+                          Buffers: shared hit=32
+                    ->  Hash  (cost=204.22..204.22 rows=13 width=53) (actual time=0.016..0.017 rows=13 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                          Buffers: shared hit=15
+                          ->  Bitmap Heap Scan on places p  (cost=4.25..204.22 rows=13 width=53) (actual time=0.011..0.015 rows=13 loops=1)
+                                Filter: st_intersects(location, '0103000020E610000001000000050000005C8FC2F528BC5F401F85EB51B8BE42405C8FC2F528BC5F40E17A14AE47C142403D0AD7A370BD5F40E17A14AE47C142403D0AD7A370BD5F401F85EB51B8BE42405C8FC2F528BC5F401F85EB51B8BE4240'::geometry)
+                                Heap Blocks: exact=11
+                                Buffers: shared hit=15
+                                ->  Bitmap Index Scan on places_location  (cost=0.00..4.25 rows=13 width=0) (actual time=0.009..0.009 rows=13 loops=1)
+                                      Index Cond: (location && '0103000020E610000001000000050000005C8FC2F528BC5F401F85EB51B8BE42405C8FC2F528BC5F40E17A14AE47C142403D0AD7A370BD5F40E17A14AE47C142403D0AD7A370BD5F401F85EB51B8BE42405C8FC2F528BC5F401F85EB51B8BE4240'::geometry)
+                                      Buffers: shared hit=4
+              ->  Index Scan using events_pkey on events e  (cost=0.14..0.16 rows=1 width=36) (actual time=0.001..0.001 rows=1 loops=13)
+                    Index Cond: (event_id = s.event_id)
+                    Buffers: shared hit=26
+        ->  Index Scan using slots_place_event on slots t  (cost=0.29..0.46 rows=1 width=58) (actual time=0.002..0.002 rows=1 loops=13)
+              Index Cond: ((place_id = s.place_id) AND (event_id = s.event_id))
+              Filter: ((start_inclusive <= '2030-01-05 11:00:00+00'::timestamp with time zone) AND ('2030-01-05 11:00:00+00'::timestamp with time zone < end_exclusive))
+              Rows Removed by Filter: 1
+              Buffers: shared hit=39
+Planning:
+  Buffers: shared hit=40
+Planning Time: 0.260 ms
+Execution Time: 0.320 ms
