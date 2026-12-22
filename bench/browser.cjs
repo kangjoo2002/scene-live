@@ -2,20 +2,28 @@
 const {chromium} = require('playwright-core');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const base = 'http://127.0.0.1:18081';
-const boxes = JSON.parse(fs.readFileSync('results/raw/routes.json')).B.map(path =>
+const output = process.env.V1B_DIR || 'results/raw';
+const base = process.env.V1B_DIR ? 'http://127.0.0.1:28081' : 'http://127.0.0.1:18081';
+const boxes = JSON.parse(fs.readFileSync(output+'/routes.json')).B.map(path =>
     new URL(path,base).searchParams.get('bbox').split(',').map(Number));
 
-async function run(browser) {
+async function run(browser, rapid=false) {
   const page = await browser.newPage({viewport:{width:1020,height:900}});
   page.setDefaultTimeout(10000);
   const errors = [];
   page.on('pageerror',err=>errors.push(err.message));
   await page.route('**/*', route => route.request().url().startsWith(base+'/')
     ? route.continue() : route.abort());
+  if (process.env.V1B_DIR) {
+    const res = await page.request.get(base+'/__scene',{maxRedirects:0});
+    assert.equal(await res.text(),'scene-v1b');
+  }
   await page.goto(base);
   await page.locator('.pin').nth(5).waitFor();
   const requests = [];
+  const responses = [];
+  if (process.env.V1B_DIR && !rapid)
+    page.on('response',r=>{if(r.url().includes('/api/v1/map?')) responses.push(r);});
   page.on('request', r=>{ if (r.url().includes('/api/v1/map?')) requests.push(r.url()); });
   await page.evaluate(()=>map.panBy([20,0],{duration:0}));
   assert.equal(requests.length,0);
@@ -47,6 +55,7 @@ async function run(browser) {
         response.json = async ()=>{
           const data = await decode();
           row.decoded = performance.now()-row.start;
+          row.response = data;
           row.ids = data.pins.map(p=>[p.id,...p.programs.map(s=>s.eventId+'/'+s.id)]);
           return data;
         };
@@ -99,13 +108,29 @@ async function run(browser) {
       const [w,s,e,n] = box;
       map.fitBounds([[w,s],[e,n]],{duration:0,padding:0});
     },path[i]);
-    await page.waitForFunction(i=>window.samples[i]?.paintMs>0,i);
+    if (!rapid || i===path.length-1)
+      await page.waitForFunction(i=>window.samples[i]?.paintMs>0,i);
+    else await page.waitForTimeout(5);
   }
   const data = await page.evaluate(()=>window.samples);
   assert.deepEqual(errors,[]);
   assert.equal(data.length,path.length);
   assert.equal(requests.length,path.length+1);
-  for (const row of data) {
+  if (responses.length) {
+    assert.equal(responses.length,data.length+1);
+    for (const [i,response] of responses.slice(1).entries()) {
+      const body = await response.body();
+      assert.equal(body.length,data[i].body);
+      assert.deepEqual(JSON.parse(body),data[i].response);
+      data[i].bodyBase64 = body.toString('base64');
+    }
+  }
+  const labels = await page.evaluate(()=>[
+    Array.from(document.querySelectorAll('.place b'),el=>el.textContent),
+    Array.from(document.querySelectorAll('.pin'),el=>el.getAttribute('aria-label'))]);
+  const expected = data.at(-1).response.pins.map(p=>p.label);
+  assert.deepEqual(labels,[expected,expected]);
+  for (const row of rapid ? data.slice(-1) : data) {
     assert.equal(row.pins,row.list);
     assert.equal(row.pins,row.ids.length);
     assert.ok(row.pins>0 && row.bytes>0 && row.displayed,JSON.stringify({...row,ids:undefined}));
@@ -120,8 +145,13 @@ async function run(browser) {
     console.log(browser.version());
     for (let i=1;i<=3;i++) {
       const data = await run(browser);
-      fs.writeFileSync('results/raw/browser-'+i+'.json',JSON.stringify(data));
+      fs.writeFileSync(output+'/browser-'+i+'.json',JSON.stringify(data));
       console.log(i,data.length,data[1].pins,data[1].paintMs);
+    }
+    if (process.env.V1B_DIR) {
+      const data = await run(browser,true);
+      fs.writeFileSync(output+'/rapid.json',JSON.stringify(data));
+      console.log('rapid',data.length,data.filter(r=>r.cancelled).length,data.at(-1).pins);
     }
   } finally { await browser.close(); }
 })();
