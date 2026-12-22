@@ -95,6 +95,13 @@ def plans(folder):
 def target(folder,slots,hot,nodes):
     state=json.loads(remote('python3 host.py state'))
     assert len(state['images'])==nodes+2
+    assert state['arch']=='aarch64' and '17.12' in state['versions'] and '3.6.4' in state['versions']
+    db_rows = {line.split('|')[0]:int(line.split('|')[1]) for line in state['db'].splitlines()}
+    assert db_rows['slots']==slots+2 and db_rows['places']==slots//2+7
+    for name,info in state['images'].items():
+        if name.startswith('node'):
+            assert int(info['cpu'].split()[0])*nodes==150000
+            assert info['ram']*nodes==1536*1024**2
     save(folder/'state.json',state)
     pre=verified()
     save(folder/'before.json',pre)
@@ -127,7 +134,8 @@ def experiment(slots,hot,nodes,sequence,seed):
                     if estimate>1500000000: raise RuntimeError('block byte budget')
                     for i in range(reps+1):
                         phase='warm' if i==0 else ('main' if reps==3 else 'probe')
-                        window(folder,case,rate,seconds if i else 15,prealloc,max(prealloc,50),phase,monitor)
+                        row=window(folder,case,rate,seconds if i else 15,prealloc,max(prealloc,50),phase,monitor)
+                        assert all(s['pool']*nodes==12 for n,s in monitor.last['nodes'].items() if n.startswith('node'))
                         monitor.check()
         finally:
             log=remote('tail -c +'+str(offset+1)+' bench/v1b/log/timing.log')
