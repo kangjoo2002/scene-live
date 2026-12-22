@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.12'
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+repositories {
+    mavenCentral()
+    ivy {
+        url = uri('https://registry.npmjs.org')
+        patternLayout { artifact '[module]/-/[module]-[revision].[ext]' }
+        metadataSources { artifact() }
+        content { includeModule 'npm', 'maplibre-gl' }
+    }
+}
+
+configurations { maplibre }
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+    implementation 'org.postgresql:postgresql'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:postgresql'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    maplibre 'npm:maplibre-gl:5.15.0@tgz'
+}
+
+processResources {
+    from({ tarTree(resources.gzip(configurations.maplibre.singleFile)) }) {
+        include 'package/dist/maplibre-gl.js', 'package/dist/maplibre-gl.css', 'package/LICENSE.txt'
+        eachFile { path = "static/vendor/$name" }
+        includeEmptyDirs = false
+    }
+}
+test { useJUnitPlatform() }

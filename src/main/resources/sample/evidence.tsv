@@ -1,0 +1,6 @@
+event_id	source	venue_text	listed_start_kst	meaning_in_this_sample	url
+soar	RA	acs,kr	16:00	행사 전체 시작. 본문에 팝업과 공연의 시간이 구분됨	https://ra.co/events/2597536
+soar	Indiego	축제	20:00	라이브·DJ 시작. 본문에 두 프로그램이 명시됨	https://www.indiego.co.kr/events/1987-soar-%E5%8D%B5
+soar	듣파형	축제festival	16:00	행사 전체 시작과 라이브 시작의 구분을 교차 확인	https://dutpa.com/ko/events/soar-tamago-2026
+lcd85	멜론매거진	홍대 6개 공연장	20:00	행사 대표 시간. 이 표본에는 무대별 종료 시각 미입력	https://www.melon.com/musicstory/informView.htm?mstorySeq=17366
+lcd85	Indiego	클럽FF 외	20:00	상세의 여섯 공연장과 주소를 사용	https://www.indiego.co.kr/events/1778-%EB%9D%BC%ED%81%B4%EB%8D%B0
