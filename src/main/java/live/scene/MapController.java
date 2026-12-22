@@ -37,18 +37,29 @@ class MapController {
         this.clock = clock;
     }
 
-    private static final String PLACES = """
+    static final String PLACES = """
             SELECT p.place_id, p.label, p.address, p.lon, p.lat, p.address_source,
                    s.also_listed_as, e.event_id, e.title, e.local_date, e.primary_source,
                    t.slot_id, t.kind, t.start_inclusive, t.end_exclusive, t.source_url
             FROM places p JOIN stops s USING (place_id) JOIN events e USING (event_id)
             """;
-    private static final String ORDER = " ORDER BY p.place_id, t.start_inclusive, t.slot_id";
+    static final String ORDER = " ORDER BY p.place_id, t.start_inclusive, t.slot_id";
 
     @GetMapping("/map")
     View map(@RequestParam("bbox") String bbox,
              @RequestParam(value = "at", required = false) String time,
              @RequestParam(value = "kind", required = false) String filter) {
+        return full(parse(bbox, time, filter));
+    }
+
+    record Area(double[] bounds, Instant at, Kind kind) {
+        boolean contains(Pin pin) {
+            return bounds[0] <= pin.lon && pin.lon <= bounds[2]
+                    && bounds[1] <= pin.lat && pin.lat <= bounds[3];
+        }
+    }
+
+    Area parse(String bbox, String time, String filter) {
         double[] b;
         Instant at;
         Kind kind;
@@ -63,6 +74,13 @@ class MapController {
                 && 37.4 <= b[1] && b[1] < b[3] && b[3] <= 37.75)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
+        return new Area(b, at, kind);
+    }
+
+    View full(Area area) {
+        var b = area.bounds;
+        var at = area.at;
+        var kind = area.kind;
         // Floor to PostgreSQL precision so rounding never crosses a slot boundary.
         var pins = db.sql(PLACES + """
                 JOIN slots t USING (event_id, place_id)
@@ -88,7 +106,7 @@ class MapController {
         });
     }
 
-    private static List<Pin> readPins(ResultSet rs) throws SQLException {
+    static List<Pin> readPins(ResultSet rs) throws SQLException {
         return rs.next() ? collectPins(rs) : List.of();
     }
 
@@ -97,16 +115,22 @@ class MapController {
         do {
             String id = rs.getString("place_id");
             if (!pins.containsKey(id)) {
-                pins.put(id, new Pin(id, rs.getString("label"), rs.getString("address"),
-                        rs.getDouble("lon"), rs.getDouble("lat"), rs.getString("also_listed_as"),
-                        rs.getString("address_source"), new ArrayList<>()));
+                pins.put(id, place(rs));
             }
-            if (rs.getString("slot_id") != null) {
-                pins.get(id).programs.add(new Program(rs.getString("slot_id"), rs.getString("event_id"),
-                        rs.getString("title"), rs.getString("kind"), rs.getTimestamp("start_inclusive").toInstant(),
-                        rs.getTimestamp("end_exclusive").toInstant(), rs.getString("source_url")));
-            }
+            if (rs.getString("slot_id") != null) pins.get(id).programs.add(program(rs));
         } while (rs.next());
         return List.copyOf(pins.values());
+    }
+
+    static Pin place(ResultSet rs) throws SQLException {
+        return new Pin(rs.getString("place_id"), rs.getString("label"), rs.getString("address"),
+                rs.getDouble("lon"), rs.getDouble("lat"), rs.getString("also_listed_as"),
+                rs.getString("address_source"), new ArrayList<>());
+    }
+
+    static Program program(ResultSet rs) throws SQLException {
+        return new Program(rs.getString("slot_id"), rs.getString("event_id"), rs.getString("title"),
+                rs.getString("kind"), rs.getTimestamp("start_inclusive").toInstant(),
+                rs.getTimestamp("end_exclusive").toInstant(), rs.getString("source_url"));
     }
 }

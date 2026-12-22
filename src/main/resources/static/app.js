@@ -46,6 +46,7 @@ function link(text, url) {
 }
 
 function render(pins) {
+  if (!pins.some(pin => pin.id === selected)) selected = null;
   markers.forEach(marker => marker.remove());
   markers = [];
   $('list').replaceChildren();
@@ -90,26 +91,69 @@ function render(pins) {
   });
 }
 
+const mode = new URLSearchParams(location.search).get('mode');
+let applied;
+
+function invalidate() {
+  request?.abort();
+  request = null;
+  applied = null;
+}
+
 async function load(path, done) {
   request?.abort();
-  request = new AbortController();
+  const current = request = new AbortController();
   try {
-    const response = await fetch('/api/v1/' + path, {signal: request.signal});
+    const response = await fetch('/api/' + path, {signal: current.signal});
     if (!response.ok) throw Error();
-    done(await response.json());
+    const body = await response.json();
+    if (request === current) done(body);
   } catch (error) {
-    if (error.name !== 'AbortError') {
+    if (request === current && error.name !== 'AbortError') {
+      applied = null;
       render([]);
       $('list').textContent = '조회에 실패했습니다. 다시 시도해 주세요.';
     }
   }
 }
 
+function viewport(target, retry = false) {
+  const params = new URLSearchParams(target);
+  if (mode !== 'delta') {
+    const path = mode === 'tiles' ? 'v2/tiles?' : 'v1/map?';
+    return load(path + params, data => render(data.pins));
+  }
+  const base = retry ? null : applied;
+  if (base) {
+    params.set('previous', base.bbox);
+    params.set('previousAt', base.at);
+    params.set('previousKind', base.kind);
+    params.set('version', base.version);
+  }
+  return load('v2/map?' + params, patch => {
+    let pins = patch.view.pins;
+    if (patch.base !== null) {
+      if (!base || applied !== base || patch.version !== base.version ||
+          patch.base !== [base.version, base.bbox, base.at, base.kind].join('|') ||
+          target.at !== base.at || target.kind !== base.kind) {
+        if (retry) throw Error();
+        return viewport(target, true);
+      }
+      const [w,s,e,n] = target.bbox.split(',').map(Number);
+      const kept = base.pins.filter(p => w <= p.lon && p.lon <= e && s <= p.lat && p.lat <= n);
+      pins = kept.concat(pins).sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      if (new Set(pins.map(p => p.id)).size !== pins.length) return viewport(target, true);
+    }
+    render(pins);
+    applied = {...target, version:patch.version, pins};
+  });
+}
+
 function refresh() {
   if (!replay || !guide) return;
   const value = $('time').value;
   if (!value) {
-    request?.abort();
+    invalidate();
     render([]);
     $('list').textContent = '조회할 시간을 입력하세요.';
     return;
@@ -120,7 +164,7 @@ function refresh() {
   document.querySelectorAll('[data-kind]').forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.kind === kind));
   const bbox = map.getBounds().toArray().flat().join(',');
-  load('map?' + new URLSearchParams({bbox, at, kind}), data => render(data.pins));
+  viewport({bbox, at, kind});
 }
 
 function reset() {
@@ -132,6 +176,7 @@ function reset() {
 }
 
 function openEvent(isReplay) {
+  invalidate();
   replay = isReplay;
   guide = null;
   selected = null;
@@ -142,7 +187,7 @@ function openEvent(isReplay) {
   $('schedule').replaceChildren();
   render([]);
   $('list').textContent = '불러오는 중…';
-  load('events/' + (replay ? 'soar' : 'lcd85') + '/guide', data => {
+  load('v1/events/' + (replay ? 'soar' : 'lcd85') + '/guide', data => {
     guide = data;
     $('title').textContent = data.title;
     $('date').textContent = (replay ? '을지로' : '홍대') + '   /   ' + data.date.replaceAll('-', '. ') + '  (한국 시간)';
