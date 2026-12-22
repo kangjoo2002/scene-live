@@ -18,3 +18,4 @@ volumes/
 *.log
 results/raw/
 *.jtl
+__pycache__/
