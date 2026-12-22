@@ -1,13 +1,14 @@
+name: scene-native
 services:
   db:
-    image: postgis/postgis:17-3.6-alpine@sha256:cd2ae468934722d6f61691198ab29d4d2fd94f3a8684bc3ee6f79459e374c1b0
-    platform: linux/amd64
+    build: ./bench/db
+    image: scene-native-db:17.12-3.6.4
     environment:
       POSTGRES_DB: scene
       POSTGRES_USER: scene
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scene-local-only}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - native_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h localhost -U scene -d scene"]
       interval: 3s
@@ -18,7 +19,7 @@ services:
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scene-local-only}
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:18080:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -28,4 +29,4 @@ services:
       timeout: 4s
       retries: 30
 volumes:
-  pgdata:
+  native_data:

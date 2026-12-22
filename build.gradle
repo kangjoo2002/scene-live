@@ -38,3 +38,8 @@ processResources {
     }
 }
 test { useJUnitPlatform() }
+
+tasks.register('buildTestDatabase', Exec) {
+    commandLine 'docker', 'build', '-t', 'scene-native-db:17.12-3.6.4', 'bench/db'
+}
+test { dependsOn buildTestDatabase }

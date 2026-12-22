@@ -28,8 +28,17 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class MapTest {
     @Container
     static PostgreSQLContainer<?> db = new PostgreSQLContainer<>(DockerImageName
-            .parse("postgis/postgis:17-3.6-alpine@sha256:cd2ae468934722d6f61691198ab29d4d2fd94f3a8684bc3ee6f79459e374c1b0").asCompatibleSubstituteFor("postgres"))
-            .withCreateContainerCmdModifier(cmd -> cmd.withPlatform("linux/amd64"));
+            .parse("scene-native-db:17.12-3.6.4").asCompatibleSubstituteFor("postgres"));
+
+    @Test
+    @Transactional
+    void sharedPlaceExposesOnlyFirstEventAlias() throws Exception {
+        jdbc.update("INSERT INTO stops VALUES ('lcd85','chukje','second alias')");
+        jdbc.update("INSERT INTO slots SELECT 'lcd85',place_id,'zzz',kind,start_inclusive,end_exclusive,source_url FROM slots WHERE slot_id='show'");
+        mvc.perform(map(AREA, SHOW, "ALL"))
+                .andExpect(jsonPath("$.pins[0].alias").value("acs,kr"))
+                .andExpect(jsonPath("$.pins[0].programs[*].eventId", contains("soar", "lcd85")));
+    }
 
     @DynamicPropertySource
     static void database(DynamicPropertyRegistry properties) {
