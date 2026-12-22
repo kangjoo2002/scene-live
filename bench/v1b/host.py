@@ -89,9 +89,9 @@ def watch():
 def digest(rows):
     return hashlib.sha256(json.dumps(sorted(rows)).encode()).hexdigest()
 
-def verify():
+def verify(paths=None):
     nodes=containers()
-    paths=json.load(open('routes.json'))
+    paths=paths or json.load(open('routes.json'))
     urls={'proxy':'http://127.0.0.1:18081'}
     urls.update({n:'http://'+v['addr']+':8080' for n,v in nodes.items() if n.startswith('node')})
     out={}
