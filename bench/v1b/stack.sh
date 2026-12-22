@@ -15,6 +15,8 @@ else
     docker compose up -d --build --wait --scale app="$1" db app
 fi
 mkdir -p v1b/log
+head -c 66071 /dev/zero > v1b/log/payload
+chmod 644 v1b/log/payload
 docker compose ps -q app | xargs docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}:8080 {{.Name}};' |
   sed 's|/scene-v1b-app-|node|' > v1b/log/nodes.conf
 if test -n "$(docker compose ps -q proxy)"; then

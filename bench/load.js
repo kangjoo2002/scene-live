@@ -2,7 +2,7 @@ import http from 'k6/http';
 import exec from 'k6/execution';
 import { Counter } from 'k6/metrics';
 
-const paths = JSON.parse(open(__ENV.TRACE || '../results/raw/routes.json'))[__ENV.CASE];
+const paths = JSON.parse(open(__ENV.TRACE || '../results/raw/routes.json'))[__ENV.CASE === 'S' ? 'B' : __ENV.CASE];
 const rate = Number(__ENV.RATE);
 const ok = new Counter('successful');
 const timeouts = new Counter('timeouts');
@@ -25,7 +25,8 @@ export default function () {
   const path = paths[exec.scenario.iterationInTest % paths.length];
   if (!/^(map\?|events\/lcd85\/guide$)/.test(path)) exec.test.abort('Invalid route');
   const port = __ENV.OCI_RUN ? 28081 : 18081;
-  const response = http.get('http://127.0.0.1:'+port+'/api/v1/'+path,
+  const route = __ENV.OCI_RUN && __ENV.CASE === 'S' ? '/__payload' : '/api/v1/'+path;
+  const response = http.get('http://127.0.0.1:'+port+route,
     {timeout:'3s',headers:{'Accept-Encoding':'identity','X-Run':__ENV.OCI_RUN || 'local'}});
   if (__ENV.OCI_RUN && response.status === 200 && response.headers['X-Scene'] !== 'scene-v1b')
     exec.test.abort('Unexpected target');

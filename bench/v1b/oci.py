@@ -129,7 +129,11 @@ def experiment(slots,hot,nodes,sequence,seed):
                 for stage in sequence.split(','):
                     case,rate,seconds,reps,prealloc=stage.split(':')
                     rate,seconds,reps,prealloc=map(int,[rate,seconds,reps,prealloc])
-                    estimate=(max(v['bytes'] for v in pre['views'][case])+600)*rate*(15+seconds*reps)
+                    size=66071 if case=='S' else max(v['bytes'] for v in pre['views'][case])
+                    if case=='S':
+                        with urlopen(base+'/__payload',timeout=3) as response:
+                            assert len(response.read())==size and not response.headers.get('Content-Encoding')
+                    estimate=(size+600)*rate*(15+seconds*reps)
                     print('budget',estimate,flush=True)
                     if estimate>1500000000: raise RuntimeError('block byte budget')
                     for i in range(reps+1):
@@ -148,7 +152,9 @@ def experiment(slots,hot,nodes,sequence,seed):
                 hits=[x.split() for x in log.splitlines() if x.split()[1]==row['name']]
                 counts={n:sum(h[4]==n for h in hits) for n in pre['nodes'] if n!='proxy'}
                 print(row['name'],counts,flush=True)
-                if not row['reason']: assert sum(counts.values())==row['attempts'] and all(counts.values())
+                if not row['reason']:
+                    assert len(hits)==row['attempts']
+                    if row['case']!='S': assert sum(counts.values())==row['attempts'] and all(counts.values())
     return folder
 
 if __name__=='__main__':
