@@ -22,6 +22,7 @@ async function run(browser) {
   await page.click('#euljiro');
   await page.locator('.pin[aria-label="축제"]').waitFor();
   await page.evaluate(()=>{
+    performance.setResourceTimingBufferSize(5000);
     window.samples = [];
     const original = render;
     const add = maplibregl.Marker.prototype.addTo;
@@ -38,7 +39,7 @@ async function run(browser) {
     let current;
     window.fetch = async (url,opts)=>{
       const row = current;
-      if (!row) return fetchOriginal(url,opts);
+      if (!row || typeof url !== 'string' || !url.startsWith('/api/v1/map?')) return fetchOriginal(url,opts);
       row.url = new URL(url,location.href).href;
       try {
         const response = await fetchOriginal(url,opts);
@@ -107,7 +108,7 @@ async function run(browser) {
   for (const row of data) {
     assert.equal(row.pins,row.list);
     assert.equal(row.pins,row.ids.length);
-    assert.ok(row.pins>0 && row.bytes>0 && row.displayed);
+    assert.ok(row.pins>0 && row.bytes>0 && row.displayed,JSON.stringify({...row,ids:undefined}));
   }
   await page.close();
   return data;
