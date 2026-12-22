@@ -70,11 +70,16 @@ def verified():
 
 def clock():
     samples=[]
-    for _ in range(3):
-        start=time.time()
-        stamp=float(remote('date +%s.%N'))
-        end=time.time()
-        samples.append(dict(offset=stamp-(start+end)/2,uncertainty=(end-start)/2))
+    # Exclude session setup and key exchange from the midpoint estimate.
+    command="python3 -u -c 'import time,sys; [print(time.time()) for line in sys.stdin]'"
+    with subprocess.Popen(SSH+[command],text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as p:
+        for _ in range(6):
+            start=time.time()
+            print('clock',file=p.stdin,flush=True)
+            stamp=float(p.stdout.readline())
+            end=time.time()
+            samples.append(dict(offset=stamp-(start+end)/2,uncertainty=(end-start)/2))
+        p.stdin.close()
     return min(samples,key=lambda s:s['uncertainty'])
 
 def plans(folder):
@@ -138,7 +143,7 @@ def experiment(slots,hot,nodes,sequence,seed):
                     if estimate>1500000000: raise RuntimeError('block byte budget')
                     for i in range(reps+1):
                         phase='warm' if i==0 else ('main' if reps==3 else 'probe')
-                        row=window(folder,case,rate,seconds if i else 15,prealloc,max(prealloc,50),phase,monitor)
+                        window(folder,case,rate,seconds if i else 15,prealloc,max(prealloc,50),phase,monitor)
                         assert all(s['pool']*nodes==12 for n,s in monitor.last['nodes'].items() if n.startswith('node'))
                         monitor.check()
         finally:
