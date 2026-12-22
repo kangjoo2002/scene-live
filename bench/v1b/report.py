@@ -84,12 +84,17 @@ def summarize(paths):
                 if gold is None: gold=views['B']
                 assert gold==views['B']
             save(OUT/(folder.name+'-views.json'),views)
+            if (folder/'extent.json').exists():
+                save(OUT/(folder.name+'-extent.json'),read(folder/'extent.json'))
             for case in 'AB':
                 plans.append(plan_row(folder,case))
                 save(OUT/(folder.name+'-'+case+'.json'),read(folder/(case+'.json')))
             hosts=lines(folder/'host.jsonl')
             nginx=[x.split() for x in (folder/'nginx.log').read_text().splitlines()]
         grouped=defaultdict(list)
+        for incomplete in folder.glob('*/k6.log'):
+            if not (incomplete.parent/'result.json').exists():
+                windows.append(dict(run=folder.name,name=incomplete.parent.name,reason='missing-result'))
         for result in sorted(folder.glob('*/result.json'),key=lambda p:read(p)['start']):
             r=read(result)
             if not checked: r['reason']+=' unverified'
@@ -98,9 +103,15 @@ def summarize(paths):
                      utc=datetime.fromtimestamp(r['start'],timezone.utc).isoformat())
             windows.append(r)
             if local: continue
+            if r['reason']:
+                last=read(result.parent/'last.json')
+                save(OUT/(name+'-stop.json'),dict(window=r,last=last,metrics=read(result.parent/'metrics.json')
+                     if (result.parent/'metrics.json').exists() else None))
             trace.extend(timeline(result.parent,name))
             reqs=[x for x in nginx if x[1]==name]
             r['proxyCount']=len(reqs)
+            r['proxyErrors']=sum(x[3]!='200' for x in reqs)
+            r['proxy499']=sum(x[3]=='499' for x in reqs)
             if not r['reason']: assert len(reqs)==r['attempts']
             for col,index in [('proxy',5),('upstreamHeader',6),('upstream',7)]:
                 r[col+'P95ms']=quantile([1000*float(x[index]) for x in reqs if x[index]!='-'])
