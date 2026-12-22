@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgis/postgis:17-3.6-alpine
+    image: postgis/postgis:17-3.6-alpine@sha256:cd2ae468934722d6f61691198ab29d4d2fd94f3a8684bc3ee6f79459e374c1b0
     platform: linux/amd64
     environment:
       POSTGRES_DB: scene

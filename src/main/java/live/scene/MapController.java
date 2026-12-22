@@ -5,6 +5,10 @@ import java.sql.SQLException;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.time.DateTimeException;
+import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -49,16 +53,17 @@ class MapController {
         Instant at;
         Kind kind;
         try {
-            b = java.util.Arrays.stream(bbox.split(",", -1)).mapToDouble(Double::parseDouble).toArray();
-            at = time == null ? clock.instant() : java.time.OffsetDateTime.parse(time).toInstant();
+            b = Arrays.stream(bbox.split(",", -1)).mapToDouble(Double::parseDouble).toArray();
+            at = time == null ? clock.instant() : OffsetDateTime.parse(time).toInstant();
             kind = filter == null ? Kind.ALL : Kind.valueOf(filter);
-        } catch (IllegalArgumentException | java.time.DateTimeException invalid) {
+        } catch (IllegalArgumentException | DateTimeException invalid) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         if (b.length != 4 || !(126.7 <= b[0] && b[0] < b[2] && b[2] <= 127.3
                 && 37.4 <= b[1] && b[1] < b[3] && b[3] <= 37.75)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
+        // Floor to PostgreSQL precision so rounding never crosses a slot boundary.
         var pins = db.sql(PLACES + """
                 JOIN slots t USING (event_id, place_id)
                 WHERE ST_Intersects(p.location, ST_MakeEnvelope(:w,:s,:e,:n,4326))
@@ -66,7 +71,7 @@ class MapController {
                   AND (:kind = 'ALL' OR t.kind = :kind)
                 """ + ORDER)
                 .param("w", b[0]).param("s", b[1]).param("e", b[2]).param("n", b[3])
-                .param("at", java.sql.Timestamp.from(at)).param("kind", kind.name())
+                .param("at", java.sql.Timestamp.from(at.truncatedTo(ChronoUnit.MICROS))).param("kind", kind.name())
                 .query(MapController::readPins);
         return new View(at, pins);
     }

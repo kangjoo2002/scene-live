@@ -28,7 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class MapTest {
     @Container
     static PostgreSQLContainer<?> db = new PostgreSQLContainer<>(DockerImageName
-            .parse("postgis/postgis:17-3.6-alpine").asCompatibleSubstituteFor("postgres"))
+            .parse("postgis/postgis:17-3.6-alpine@sha256:cd2ae468934722d6f61691198ab29d4d2fd94f3a8684bc3ee6f79459e374c1b0").asCompatibleSubstituteFor("postgres"))
             .withCreateContainerCmdModifier(cmd -> cmd.withPlatform("linux/amd64"));
 
     @DynamicPropertySource
@@ -51,6 +51,7 @@ class MapTest {
     @CsvSource({
         "12T19:59:59,LIVE,none",
         "12T19:59:59,POPUP,pop",
+        "12T19:59:59.999999999,ALL,pop",
         "12T20:00:00,POPUP,none",
         "12T20:00:00,LIVE,show",
         "12T20:00:00,ALL,show",
