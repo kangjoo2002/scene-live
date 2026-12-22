@@ -5,7 +5,6 @@ from urllib.request import urlopen
 from check import check
 
 raw = Path('results/raw')
-summary = Path('results/summary')
 k6 = os.environ.get('K6','k6')
 rates = [int(x) for x in os.getenv('RATES','10 50 100').split()]
 cases = os.getenv('CASES','BACDEFGHW')
@@ -100,7 +99,7 @@ finally:
     stats.terminate()
     stats.wait()
     thread.join()
-after = check()
-(series/'after.json').write_text(json.dumps(after))
-assert before==after
+    after = check()
+    (series/'after.json').write_text(json.dumps(after))
+    assert before==after
 print('Verified',series)

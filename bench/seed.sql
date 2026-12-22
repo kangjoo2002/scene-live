@@ -8,7 +8,7 @@ BEGIN
 END $$;
 CREATE TEMP TABLE config (
  n int CHECK (n IN (10000,100000,1000000)),
- hot int CHECK (hot BETWEEN 0 AND n/2), seed int
+ hot int CHECK (hot BETWEEN -1 AND n/2), seed int
 ) ON COMMIT DROP;
 INSERT INTO config VALUES (:'slots', :'hot', :'seed');
 
@@ -22,17 +22,17 @@ INSERT INTO events SELECT 'sim-e'||i, 'Synthetic '||i, DATE '2030-01-05','about:
 
 -- Keep the moving corridor free of background points as total size grows.
 WITH samples AS MATERIALIZED (
- SELECT i, i < hot AS dense,
+ SELECT i, hot, i < hot AS dense,
    ('x'||substr(md5(seed||':x:'||(CASE WHEN i%100=1 THEN i-1 ELSE i END)),1,8))::bit(32)::bigint/4294967296.0 AS x,
    ('x'||substr(md5(seed||':y:'||(CASE WHEN i%100=1 THEN i-1 ELSE i END)),1,8))::bit(32)::bigint/4294967296.0 AS y
  FROM config, generate_series(0,n/2-1) i
 ), coords AS (
- SELECT i,dense,CASE WHEN dense THEN 126.98+x*0.04 ELSE 126.8+x*0.36 END lon,
+ SELECT i,hot,dense,CASE WHEN dense THEN 126.98+x*0.04 ELSE 126.8+x*0.36 END lon,
    CASE WHEN dense THEN 37.55+y*0.02 ELSE 37.45+y*0.22 END lat FROM samples
 )
 INSERT INTO places
  SELECT 'sim-p'||i,'Venue '||i,'Seoul',
-   CASE WHEN NOT dense AND lon BETWEEN 126.98 AND 127.02 AND lat BETWEEN 37.55 AND 37.57
+   CASE WHEN hot >= 0 AND NOT dense AND lon BETWEEN 126.98 AND 127.02 AND lat BETWEEN 37.55 AND 37.57
      THEN lon+0.05 ELSE lon END,lat,'about:blank','about:blank','about:blank' FROM coords;
 
 INSERT INTO stops SELECT 'sim-e'||(i/50),'sim-p'||i,NULL
