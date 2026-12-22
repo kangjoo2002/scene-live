@@ -22,7 +22,7 @@ public class Probe {
         try (var connection = DriverManager.getConnection(System.getenv("SPRING_DATASOURCE_URL"),
                 "scene", System.getenv("POSTGRES_PASSWORD"))) {
             for (int trial = 0; trial <= 3; trial++) {
-                for (String name : List.of("A","C","F","W")) {
+                for (String name : args.length == 0 ? List.of("A","C","F","W") : List.of(args)) {
                     String sql = Files.readString(Path.of("/probe/"+name+".sql"));
                     try (var statement = connection.prepareStatement(sql)) {
                         for (int i = 0; i < 30; i++) {
