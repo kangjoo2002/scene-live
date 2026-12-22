@@ -1,5 +1,7 @@
 # SCENE LIVE
 
+[춘천 OCI V1B 실측 보고서](docs/v1-oci.md) · [대표 비교 결과](results/summary/v1b/groups.csv)
+
 공연 공지에 나온 장소와 시간을 서울 지도에서 확인한다. V0는 홍대 행사 안내와 을지로 기록 재생을 제공하는 단일 앱 기준선이다.
 
 [V1A 실험 기록](docs/v1-baseline.md) · [회차별 결과](results/summary/runs.csv)

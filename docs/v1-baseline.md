@@ -1,5 +1,7 @@
 # V1A · 지도 이동 비용 예비 측정
 
+[춘천 OCI V1B 실측 보고서](v1-oci.md) · [대표 비교 결과](../results/summary/v1b/groups.csv)
+
 **10% 이동에서 이전 화면과 다음 화면의 장소 교집합은 합집합의 평균 82.3%였다.** 약 175개 핀이 보이는 Chrome에서 요청부터 응답 수신까지 중앙값은 5.4ms, 이동 완료부터 다음 페인트 근사까지는 31.75ms였다. 100 RPS는 첫 측정 중 중단됐다. 서버 한계는 확정하지 못했다.
 
 [실행 순서](../README.md) · [커밋과 장비](../results/summary/environment.md) · [회차별 수치](../results/summary/runs.csv) · [자원](../results/summary/resources.csv) · [전체 시나리오](../results/summary/medians.csv)

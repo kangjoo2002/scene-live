@@ -1,0 +1,558 @@
+{
+  "20261222T152501Z-mac-9373cb": {
+    "commit": "5b0d9dfa8236c8ac17a25e13d0beb98f12b003ba",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 10000,
+    "hot": 500,
+    "nodes": 1,
+    "checked": true
+  },
+  "20261222T152744Z-oci-10000-500-1-e3194e": {
+    "commit": "c777e3e296238e697df496122630ea62a45c8c73",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 10000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20",
+    "clock": {
+      "offset": 0.10186219215393066,
+      "uncertainty": 0.10326147079467773
+    },
+    "rtt": [
+      17.544792033731937,
+      25.198124814778566,
+      21.080124657601118,
+      24.151458870619535,
+      23.026249837130308,
+      24.40270921215415,
+      24.342999793589115,
+      24.415708146989346
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|102|0|65536\nplaces|5007|0|1286144\nslots|10002|0|2105344\nstops|5007|0|647168",
+    "checked": true,
+    "counts": "100|5000|10000|4750"
+  },
+  "20261222T152941Z-chrome-f63e6e": {
+    "commit": "c307e8b0d2eda6a2180cbbb5c3ebd229e7903b96",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 10000,
+    "hot": 500,
+    "nodes": 1,
+    "clock": {
+      "offset": 0.10020947456359863,
+      "uncertainty": 0.1000899076461792
+    }
+  },
+  "20261222T153001Z-oci-100000-500-1-0458cf": {
+    "commit": "a29de888370835a94b2b68f3947d65553e3f9e08",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20",
+    "clock": {
+      "offset": 0.10634016990661621,
+      "uncertainty": 0.10631799697875977
+    },
+    "rtt": [
+      23.59404182061553,
+      22.23912486806512,
+      23.874332662671804,
+      22.720042150467634,
+      24.517124984413385,
+      29.759082943201065,
+      23.347916081547737,
+      24.324958212673664
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|188416\nplaces|50007|0|13180928\nslots|100002|0|21348352\nstops|50007|0|6397952",
+    "checked": true,
+    "counts": "1000|50000|100000|47500"
+  },
+  "20261222T153203Z-oci-1000000-500-1-87c327": {
+    "commit": "1cb7ef9b488f6bd160e5b1ad14823c0e3d140a3e",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 1000000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20",
+    "clock": {
+      "offset": 0.1013038158416748,
+      "uncertainty": 0.10299062728881836
+    },
+    "rtt": [
+      16.122292261570692,
+      22.944457828998566,
+      24.35879223048687,
+      24.518875405192375,
+      24.597708135843277,
+      24.145583156496286,
+      24.37483286485076,
+      23.136625066399574
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|10002|0|1417216\nplaces|500007|0|132440064\nslots|1000002|0|214523904\nstops|500007|0|64438272",
+    "checked": true,
+    "counts": "10000|500000|1000000|475000"
+  },
+  "20261222T153546Z-oci-100000-100-1-b17636": {
+    "commit": "2db8cca1d03ccf83aab8db7a7f95f8eb039966f0",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 100,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20",
+    "clock": {
+      "offset": 0.12018823623657227,
+      "uncertainty": 0.12240147590637207
+    },
+    "rtt": [
+      19.02083307504654,
+      29.007541947066784,
+      30.37320775911212,
+      24.252083152532578,
+      39.423500187695026,
+      40.036582853645086,
+      31.16712486371398,
+      26.747915893793106
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|671744\nplaces|50007|0|58736640\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true,
+    "counts": "1000|50000|100000|47500"
+  },
+  "20261222T153811Z-oci-100000-1500-1-5b624a": {
+    "commit": "ee7fab140c0fac775c82ddb255b06f9092de1af8",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 1500,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20",
+    "clock": {
+      "offset": 0.1013798713684082,
+      "uncertainty": 0.10313796997070312
+    },
+    "rtt": [
+      18.09366699308157,
+      21.419249940663576,
+      20.22908441722393,
+      20.4457500949502,
+      20.19470790401101,
+      20.646249875426292,
+      20.070958882570267,
+      18.575457856059074
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|729088\nplaces|50007|0|65437696\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true,
+    "counts": "1000|50000|100000|47500"
+  },
+  "20261222T154027Z-oci-100000-500-1-0583f6": {
+    "commit": "8373b868f265f646d9afb6aa0f8eeb869e925b61",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20,B:50:30:3:20",
+    "clock": {
+      "offset": 0.0038938522338867188,
+      "uncertainty": 0.003934979438781738
+    },
+    "rtt": [
+      20.324500277638435,
+      23.80358288064599,
+      24.764541070908308,
+      26.00041637197137,
+      24.22266686335206,
+      24.82045767828822,
+      23.74137518927455,
+      24.59808299317956
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|671744\nplaces|50007|0|58753024\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true,
+    "counts": "1000|50000|100000|47500"
+  },
+  "20261222T154211Z-oci-100000-500-1-9a758e": {
+    "commit": "8373b868f265f646d9afb6aa0f8eeb869e925b61",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20,B:50:30:3:20",
+    "clock": {
+      "offset": 0.0036857128143310547,
+      "uncertainty": 0.003679037094116211
+    },
+    "rtt": [
+      18.422999884933233,
+      24.320916272699833,
+      22.050874773412943,
+      24.0727080963552,
+      24.657917208969593,
+      24.27875017747283,
+      24.677957873791456,
+      23.8644159398973
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|671744\nplaces|50007|0|58753024\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true
+  },
+  "20261222T154411Z-oci-100000-500-1-dd4b8d": {
+    "commit": "682ec07d23e09286efb2abf23b663b768a5ee429",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "B:10:30:3:20,B:50:30:3:20",
+    "clock": {
+      "offset": 0.0038826465606689453,
+      "uncertainty": 0.0039424896240234375
+    },
+    "rtt": [
+      17.613959033042192,
+      21.607500035315752,
+      20.502458792179823,
+      47.361332923173904,
+      22.203583270311356,
+      24.183666799217463,
+      24.900459218770266,
+      21.679041907191277
+    ],
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:26:20.721190305Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|671744\nplaces|50007|0|58753024\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true
+  },
+  "20261222T154834Z-oci-100000-500-3-8751c7": {
+    "commit": "682ec07d23e09286efb2abf23b663b768a5ee429",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 500,
+    "nodes": 3,
+    "sequence": "B:10:5:1:20,B:50:30:3:20,B:10:30:3:20",
+    "clock": {
+      "offset": 0.0033261775970458984,
+      "uncertainty": 0.0038614273071289062
+    },
+    "rtt": [
+      17.23854197189212,
+      24.219625163823366,
+      24.49937490746379,
+      22.605708334594965,
+      24.24595830962062,
+      37.17679204419255,
+      24.48429213836789,
+      26.71512495726347
+    ],
+    "images": {
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:48:06.881079027Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:48:06.992345285Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:48:07.121933411Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|671744\nplaces|50007|0|58753024\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true
+  },
+  "20261222T155252Z-oci-100000-500-1-6b581c": {
+    "commit": "682ec07d23e09286efb2abf23b663b768a5ee429",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "D:10:30:3:20,G:10:1:3:20,B:10:15:1:20,S:10:15:1:20,B:50:15:1:50",
+    "clock": {
+      "offset": 0.0022802352905273438,
+      "uncertainty": 0.003878474235534668
+    },
+    "rtt": [
+      18.557167146354914,
+      23.56387535110116,
+      24.429250042885542,
+      24.370040744543076,
+      23.948042187839746,
+      23.982624989002943,
+      24.682000279426575,
+      24.06420884653926
+    ],
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:52:38.078525683Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|671744\nplaces|50007|0|58753024\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true
+  },
+  "20261222T155640Z-oci-100000-500-1-c74f12": {
+    "commit": "682ec07d23e09286efb2abf23b663b768a5ee429",
+    "timezone": "UTC",
+    "seed": 731,
+    "slots": 100000,
+    "hot": 500,
+    "nodes": 1,
+    "sequence": "B:75:15:1:50,B:100:15:1:50",
+    "clock": {
+      "offset": 0.0014050006866455078,
+      "uncertainty": 0.003921031951904297
+    },
+    "rtt": [
+      18.188165966421366,
+      24.18879233300686,
+      23.66479206830263,
+      24.485166184604168,
+      24.95387475937605,
+      19.289750140160322,
+      19.840457942336798,
+      23.10104202479124
+    ],
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:8d70cda1d71974c8043d9fcc542e36c5b2e3381b3c0b6c5a3d2c1283ca8a8ade",
+        "boot": "2026-12-22T15:52:38.078525683Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T15:26:36.017589018Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:2d7b52081dc999552a0a052be7920ccbaf78594873d8c7d858a70228ed2119b8",
+        "boot": "2026-12-22T15:26:18.110074731Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF",
+    "db": "events|1002|0|671744\nplaces|50007|0|58753024\nslots|100002|0|124018688\nstops|50007|0|41672704",
+    "checked": true
+  }
+}
