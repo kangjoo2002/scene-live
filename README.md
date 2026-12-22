@@ -7,3 +7,58 @@
 - 지도를 이동해도 행사 안내에는 홍대 여섯 곳이 모두 남는다.
 - 현재 영역 조회는 확인된 일정만 포함한다. 을지로 20시에는 팝업이 끝나고 공연이 시작된다.
 - 같은 시각과 영역에서 장소와 프로그램 ID를 반복 검증할 수 있다.
+
+[홍대 안내 화면](docs/hongdae.png) · [을지로 재생 화면](docs/euljiro.png)
+
+## 실행과 종료
+
+JDK 21과 Docker Compose v2 이상, 실행 중인 Docker 엔진이 필요하다. 첫 빌드는 Gradle, Maven Central, npm, Docker Hub에 접속한다. Node 설치는 필요 없다. ARM Mac에서는 amd64 컨테이너 실행을 지원하는 엔진을 사용한다.
+
+이 Mac처럼 OrbStack에 기본 Docker 소켓이 없으면 같은 셸에서 먼저 다음을 실행한다.
+
+```sh
+export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+```
+
+저장소 루트에서 실행한다. Dockerfile은 빌드한 JAR을 복사하므로 코드 변경 후에도 빌드를 먼저 실행한다.
+
+```sh
+./gradlew clean build
+docker compose up -d --build --wait
+docker compose ps
+curl -fsS http://127.0.0.1:8080/actuator/health
+```
+
+[지도 열기](http://127.0.0.1:8080) · WebGL을 지원하는 브라우저에서 핀이나 목록을 선택한다. 을지로 시간 재생에서 시각과 공연 유형을 바꾸거나 지도를 이동한다. 행사 전체 보기로 중심을 복원한다. 표시 시각은 Asia/Seoul이다.
+
+종료는 `docker compose down`으로 한다. DB는 이름 있는 볼륨에 보존된다. 최초 빈 DB에서만 표본을 적재한다. 기본 비밀번호는 로컬 예시값이다. DB 포트는 호스트에 공개하지 않으며 앱은 루프백에만 바인딩한다.
+
+## API와 정확성
+
+```sh
+curl -fsS 'http://127.0.0.1:8080/api/v1/events/lcd85/guide'
+curl -fsS 'http://127.0.0.1:8080/api/v1/map?bbox=126.98,37.55,127.00,37.57&at=2026-12-12T11:00:00Z&kind=ALL'
+./gradlew test --rerun-tasks
+```
+
+- 지도에는 서·남·동·북 순서의 일반 사각형이 필요하다. 서울을 포함하는 경도 126.7~127.3, 위도 37.4~37.75로 제한한다. 행정 경계 판정은 하지 않는다. ISO 8601 오프셋 시각의 +는 %2B로 인코딩한다. 생략하면 서버 Clock의 현재 시각을 한 번 읽는다. 유형은 ALL(기본), LIVE, POPUP이다.
+- 한 SQL에서 SRID 4326 점과 사각형의 교차 여부를 검사하고 경계도 포함한다. GiST 공간 인덱스를 둔다. 프로그램은 시작 이상, 종료 미만이며 DB 정밀도에 맞춰 조회 시각의 마이크로초 미만을 버린다. 장소 ID별로 핀을 묶고 장소 ID, 시작 시각, 프로그램 ID 순으로 정렬한다.
+- 행사 안내는 화면 범위와 무관하게 행사와 장소의 연결을 읽는다. LEFT JOIN으로 일정이 없는 장소를 보존한다. 세부 시간 미확인은 진행 중 조회에서 제외한다. 입장 가능 여부를 판단하지 않는다.
+
+## 표본과 출처
+
+[표본 TSV](src/main/resources/sample)는 두 행사, 일곱 장소, 일곱 연결, 두 프로그램으로 구성된다. evidence.tsv는 공지 해석을 기록한 검수 자료로 DB에 넣지 않는다. 주소와 좌표별 근거는 places.tsv에 있다.
+
+- [멜론매거진](https://www.melon.com/musicstory/informView.htm?mstorySeq=17366)과 [Indiego](https://www.indiego.co.kr/events/1778-%EB%9D%BC%ED%81%B4%EB%8D%B0)의 홍대 행사 대표 시각으로 개별 무대 시간을 추정하지 않는다.
+- [RA](https://ra.co/events/2597536)와 [Indiego](https://www.indiego.co.kr/events/1987-soar-%E5%8D%B5)의 을지로 축제(acs,kr)는 팝업과 공연으로 구분한다.
+- 배경은 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 제공이다. [타일 사용 정책](https://operations.osmfoundation.org/policies/tiles/)에 따라 화면 표시용으로만 사용한다. 외부 타일이 차단돼도 앱에 포함된 MapLibre GL JS 5.15.0과 로컬 핀·목록을 사용할 수 있다.
+
+## V0 검증 기록과 한계
+
+Java 21, Gradle 8.14.3, Spring Boot 3.5.12, Spring JDBC, Flyway, PostgreSQL 17.11과 PostGIS 3.6.4로 위 빌드와 Compose 기동을 검증했다. ARM64 Mac에서 DB만 linux/amd64로 실행했다.
+
+- JUnit 5와 Testcontainers [통합 테스트](src/test/java/live/scene/MapTest.java) 18건 통과, 실패·건너뜀 0건. 겹치는 일정과 같은 좌표의 별도 장소는 테스트 트랜잭션에서만 생성했다.
+- 빈 DB 마이그레이션 2건 적용, 앱과 DB 모두 healthy. HTTP로 홍대 여섯 ID와 잘못된 범위 400, 없는 행사 404를 확인했다. 을지로 12월 12일 19:59:59에는 pop만, 20:00에는 show만 반환됐다. 13일 00:30에는 show가 있고 02:00에는 없다.
+- Chrome 1400×920 및 모바일 화면 모의 실행 390×844에서 드래그, 핀·목록 선택, 시간과 유형 전환을 확인했다. 모바일에서는 외부 타일을 차단했다.
+- 단일 앱과 DB, 고정된 소량의 기록 표본이다. 지도 이동이 끝날 때마다 해당 영역을 다시 조회하고 전체 결과를 전송한다. 넓은 영역의 응답 크기와 반복 이동에 따른 DB 비용, 대규모 처리량은 측정하지 않았다.
