@@ -27,11 +27,11 @@ def tunnel():
         p.wait()
 
 class Watch:
-    def __init__(self,folder,tunnel):
+    def __init__(self,folder,tunnel,workspace="scene-live-v1b"):
         self.folder,self.tunnel=folder,tunnel
         self.last=None
         self.failure=None
-        self.proc=subprocess.Popen(SSH+['cd scene-live-v1b && python3 -u host.py watch'],
+        self.proc=subprocess.Popen(SSH+[f'cd {workspace} && python3 -u host.py watch'],
                                    stdout=subprocess.PIPE,text=True)
         self.thread=threading.Thread(target=self.read,daemon=True)
         self.thread.start()

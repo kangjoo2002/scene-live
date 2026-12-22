@@ -1,0 +1,14 @@
+services:
+  db:
+    image: scene-v2-db:17.12-3.6.4
+    environment:
+      POSTGRES_PASSWORD: ${BENCH_PASSWORD:?missing private project password}
+  app:
+    environment:
+      POSTGRES_PASSWORD: ${BENCH_PASSWORD:?missing private project password}
+      SPRING_PROFILES_ACTIVE: spatial
+  proxy:
+    ports: !override ["127.0.0.1:18082:80"]
+    volumes: !override
+      - ./v2/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./v2/log:/var/log/scene
