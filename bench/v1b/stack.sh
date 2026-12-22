@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$HOME/scene-live-v1b/bench"
+test -f .scene-v1b
+export COMPOSE_PROJECT_NAME=scene-v1b COMPOSE_FILE=compose.yaml:v1b/compose.yaml
+case "$1" in
+  stop) exec docker compose stop ;;
+  1) export APP_CPU=1.5 APP_RAM=1536m POOL=12 ;;
+  3) export APP_CPU=0.5 APP_RAM=512m POOL=4 ;;
+  *) exit 2 ;;
+esac
+docker compose up -d --build --wait --scale app="$1" db app
+mkdir -p v1b/log
+docker compose ps -q app | xargs docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}:8080 {{.Name}};' |
+  sed 's|/scene-v1b-app-|node|' > v1b/log/nodes.conf
+docker compose up --force-recreate -d --no-deps proxy
+curl --retry 8 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18081/__scene
