@@ -22,7 +22,6 @@ async function run(browser) {
   await page.click('#euljiro');
   await page.locator('.pin[aria-label="축제"]').waitFor();
   await page.evaluate(()=>{
-    map.resize();
     window.samples = [];
     const original = render;
     const add = maplibregl.Marker.prototype.addTo;
