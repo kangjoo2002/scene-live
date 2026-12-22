@@ -9,9 +9,19 @@ case "$1" in
   3) export APP_CPU=0.5 APP_RAM=512m POOL=4 ;;
   *) exit 2 ;;
 esac
-docker compose up -d --build --wait --scale app="$1" db app
+if test -n "$(docker compose ps -q db)"; then
+    docker compose up -d --no-build --no-deps --wait --scale app="$1" app
+else
+    docker compose up -d --build --wait --scale app="$1" db app
+fi
 mkdir -p v1b/log
 docker compose ps -q app | xargs docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}:8080 {{.Name}};' |
   sed 's|/scene-v1b-app-|node|' > v1b/log/nodes.conf
-docker compose up --force-recreate -d --no-deps proxy
+if test -n "$(docker compose ps -q proxy)"; then
+    docker compose exec -T proxy nginx -t
+    docker compose exec -T proxy nginx -s reload
+    sleep 1
+else
+    docker compose up -d --no-deps proxy
+fi
 curl --retry 8 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18081/__scene

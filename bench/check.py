@@ -39,7 +39,7 @@ def routes():
                  G=path[:1],W=[wide])
     return boxes
 
-def check():
+def check(route_file=Path('results/raw/routes.json')):
     verify()
     sql = """SELECT place_id,lon,lat,event_id,slot_id FROM places JOIN slots USING(place_id)
       WHERE start_inclusive <= '2030-01-05 20:00+09' AND end_exclusive > '2030-01-05 20:00+09'"""
@@ -75,7 +75,7 @@ def check():
             report[name].append(entry)
     paths['H'] = [guide]
     report['H'] = [dict(pins=6,slots=0,bytes=get(guide)[1])]
-    Path('results/raw/routes.json').write_text(json.dumps(paths))
+    route_file.write_text(json.dumps(paths))
     return report
 
 if __name__ == '__main__':
