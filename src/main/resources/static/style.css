@@ -1,0 +1,70 @@
+:root { --accent:#006e56; --light:#e5f6f0; --line:#e5e9e8; color:#16201f; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif }
+* { box-sizing:border-box }
+body,h1,h2 { margin:0 }
+body { height:100dvh; display:flex; flex-direction:column }
+button,input { font:inherit; color:inherit; background:white; border:0; border-radius:9px; cursor:pointer }
+button:hover { background:#f2f6f5 }
+a { color:var(--accent); font-size:13px; text-underline-offset:3px }
+header,strong,nav,.place,#times,#filters,label { display:flex; align-items:center }
+header { position:relative; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--line) }
+strong { gap:10px; font-size:22px; font-weight:900; letter-spacing:-1px }
+svg,#date,.active b,.active .status { color:var(--accent) }
+nav { padding:4px; background:#f0f3f2; border-radius:12px; position:absolute; left:50%; transform:translateX(-50%) }
+nav button,#times button,#filters button { padding:8px 16px; background:transparent; color:#52625e; font-size:14px; font-weight:600 }
+button[aria-pressed=true] { color:white!important; background:var(--accent)!important }
+.archive,#date { font-size:13px; font-weight:650 }
+.archive { background:var(--light); color:var(--accent); border-radius:30px; padding:6px 13px }
+.archive:before { content:'↺ '; font-size:16px }
+main { flex:1; min-height:0; display:flex; flex-direction:row-reverse }
+section { flex:1; position:relative; overflow:hidden }
+#map { position:absolute; inset:0 }
+#reset,#offline { position:absolute; left:16px; top:16px; padding:10px 16px; box-shadow:0 2px 10px #13282026; font-size:14px; font-weight:600 }
+#offline { top:auto; bottom:36px; background:white }
+aside { width:380px; overflow:auto; border-right:1px solid var(--line); padding-bottom:16px }
+.summary { padding:26px 24px 20px; border-bottom:1px solid var(--line) }
+h1 { font-size:25px; letter-spacing:-1px; margin:5px 0 }
+h2 { font-size:15px; padding:20px 24px 9px }
+#list { padding:0 12px }
+article { border-radius:12px; border:1px solid transparent }
+article+article { border-top-color:var(--line) }
+.place { padding:13px 12px; gap:14px; width:100%; text-align:left }
+.place b { font-size:16px }
+small { display:block; font-size:13px; margin-top:2px; color:#52625e }
+.status { font-size:12px; color:#647571 }
+.number,.pin span { display:grid; place-items:center; border-radius:50%; width:30px; height:30px; background:var(--light); color:var(--accent); font-weight:750 }
+.details { display:none; padding:0 12px 13px 56px; font-size:13px }
+.details span { margin-right:12px }
+.active .details { display:block }
+article.active,.active .place { background:#f1faf7; border-color:#a9dbca }
+.pin { padding:0; background:none!important; display:grid; justify-items:center; padding-bottom:7px }
+.pin span,.active .number { background:var(--accent); color:white }
+.pin span { width:34px; height:34px; border:2px solid white; box-shadow:0 2px 6px #13282045; font-size:15px }
+.pin:after { content:''; position:absolute; bottom:1px; border:8px solid transparent; border-bottom:0; border-top-color:var(--accent) }
+.pin b { position:absolute; bottom:46px; padding:4px 9px; white-space:nowrap; background:white; border-radius:7px; box-shadow:0 2px 8px #13282030; font-size:13px }
+.pin.active,.pin:hover { z-index:2 }
+.pin.active b,.pin:hover b { background:var(--accent); color:white }
+.pin.active span { box-shadow:0 0 0 8px #006e5633 }
+#player { margin-top:18px }
+label { justify-content:space-between; font-size:13px }
+input { padding:8px; border:1px solid #ced9d6 }
+#times,#filters { margin-top:10px; gap:5px }
+#times button,#filters button { flex:1; padding:8px 0; font-size:13px; background:#f1f4f3 }
+#schedule:not(:empty) { margin:20px 24px; border-top:1px solid var(--line) }
+#schedule h2 { padding-left:0 }
+#schedule a { display:block; margin-bottom:6px }
+p { margin:12px; color:#52625e; font-size:14px }
+@media(max-width:760px) {
+  header { flex-wrap:wrap; padding:9px 14px; gap:8px }
+  strong { font-size:18px }
+  nav { order:3; position:static; transform:none; width:100% }
+  nav button { flex:1; padding:7px 0 }
+  main { flex-direction:column }
+  section { flex:0 0 44% }
+  aside { width:100%; flex:1 }
+  .summary { padding:14px 20px; position:relative }
+  h1 { font-size:21px; margin:2px 0 }
+  #source { position:absolute; right:20px; top:16px }
+  h2 { padding-top:12px }
+  .pin:not(.active) b { display:none }
+  #reset { top:10px; left:10px; padding:8px }
+}

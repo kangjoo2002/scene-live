@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCENE LIVE · 서울 공연 지도</title>
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/vendor/maplibre-gl.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 12v6m6-13v20m6-16v12m6-18v24m6-15v6" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg> SCENE LIVE</strong>
+  <nav><button id="hongdae" aria-pressed="true">홍대 행사 안내</button><button id="euljiro" aria-pressed="false">을지로 시간 재생</button></nav>
+  <span class="archive">기록 재생</span>
+</header>
+<main>
+  <section aria-label="공연 지도">
+    <div id="map"></div>
+    <button id="reset">⌖ &nbsp; 행사 전체 보기</button>
+    <span id="offline" hidden>배경 지도 연결 불가 · 좌표만 표시</span>
+  </section>
+  <aside>
+    <div class="summary">
+      <div id="date"></div>
+      <h1 id="title"></h1>
+      <a id="source" target="_blank" rel="noopener">행사 원문 ↗</a>
+      <div id="player" hidden>
+        <label>한국 시간 <input id="time" type="datetime-local" step="1" value="2026-12-12T20:00:00"></label>
+        <div id="times">
+          <button data-at="12T19:59:59">19:59:59</button>
+          <button data-at="12T20:00:00">20:00</button>
+          <button data-at="13T00:30:00">+1일 00:30</button>
+          <button data-at="13T02:00:00">+1일 02:00</button>
+        </div>
+        <div id="filters"><button data-kind="ALL">전체</button><button data-kind="LIVE">공연</button><button data-kind="POPUP">팝업</button></div>
+      </div>
+    </div>
+    <h2 id="count" aria-live="polite"></h2>
+    <div id="list"></div>
+    <div id="schedule"></div>
+  </aside>
+</main>
+</body>
+</html>
