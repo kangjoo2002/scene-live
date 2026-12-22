@@ -125,6 +125,16 @@ if __name__=='__main__':
     if cmd=='seed':
         n,h=map(int,sys.argv[2:])
         assert n in (10000,100000,1000000) and h in (100,500,1500)
+        # Reclaim dead child rows before parent FK checks on large re-loads.
+        # Synthetic children only. An interrupted load must be rerun before use.
+        sql("""
+          BEGIN;
+          DELETE FROM slots WHERE event_id LIKE 'sim-%';
+          DELETE FROM stops WHERE event_id LIKE 'sim-%';
+          COMMIT;
+        """)
+        sql('VACUUM (ANALYZE, TRUNCATE TRUE) stops')
+        sql('VACUUM (ANALYZE, TRUNCATE TRUE) slots')
         print(sql(Path('bench/seed.sql').read_text(),'-v','slots='+str(n),'-v','hot='+str(h),'-v','seed=731'))
         for table in ('slots','places','events','stops'):
             sql('VACUUM (ANALYZE) '+table)
