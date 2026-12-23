@@ -97,6 +97,7 @@ let applied;
 function invalidate() {
   request?.abort();
   request = null;
+  $('publication').hidden = true;
   applied = null;
 }
 
@@ -117,7 +118,46 @@ async function load(path, done) {
   }
 }
 
+async function consistent(target) {
+  request?.abort();
+  const current = request = new AbortController();
+  const latest = () => current === request;
+  const q = {...target,mode,screen:crypto.randomUUID(),at:target.at || new Date().toISOString()};
+  const status = $('publication');
+  status.hidden = false;
+  status.textContent = '화면 확인 중…';
+  async function send(part,version) {
+    const params = new URLSearchParams(q);
+    if (version !== undefined) params.set('version',version);
+    const path = part === 'g' ? '/api/v1/map' : '/api/v3/'+part;
+    const response = await fetch(path+'?'+params, {
+      signal: AbortSignal.any([current.signal,AbortSignal.timeout(3000)]),
+      headers:{'X-Trace':q.screen+'-'+part}
+    });
+    if (!response.ok) throw Error();
+    return response.json();
+  }
+  try {
+    const result = await Screens.read(q,send,latest);
+    if (!latest()) return;
+    render(result.pins);
+    applied = {...q,...result};
+    const count = result.pins.reduce((sum,p)=>sum+p.programs.length,0);
+    status.textContent = '실험 '+mode+' · 요청 '+q.screen.slice(0,8)+' · 버전 '+result.version+
+      (result.recovered?' · 전체 복구':' · 일반 조회')+' · 프로그램 '+count+'개';
+  } catch {
+    if (latest()) {
+      status.textContent = applied ? '갱신 실패 · 이전 화면 유지' : '조회 실패 · 다시 시도해 주세요.';
+      if (!applied) {
+        $('list').replaceChildren();
+        $('count').textContent = '조회 실패';
+      }
+    }
+  }
+}
+
 function viewport(target, retry = false) {
+  if (['G','R','P'].includes(mode)) return consistent(target);
   const params = new URLSearchParams(target);
   if (mode !== 'delta') {
     const path = mode === 'tiles' ? 'v2/tiles?' : 'v1/map?';
