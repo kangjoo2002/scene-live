@@ -83,6 +83,10 @@ class SpatialTest {
 
     @Test
     void committedEditsReplaceAllFields() {
+        var original = jdbc.queryForMap("""
+                SELECT label,lon,also_listed_as,title,source_url FROM places JOIN stops USING(place_id)
+                JOIN events USING(event_id) JOIN slots USING(event_id,place_id) WHERE slot_id='show'
+                """);
         try {
             for (String update : new String[]{"UPDATE places SET label='changed',lon=126.991 WHERE place_id='chukje'",
                     "UPDATE stops SET also_listed_as='new' WHERE place_id='chukje'",
@@ -97,7 +101,10 @@ class SpatialTest {
                 assertEquals(next.view(), api.tiles(BOX,AT,"ALL",new MockHttpServletResponse()));
             }
         } finally {
-            jdbc.execute("UPDATE places SET lon=126.9909643 WHERE place_id='chukje'");
+            jdbc.update("UPDATE places SET label=?,lon=? WHERE place_id='chukje'", original.get("label"), original.get("lon"));
+            jdbc.update("UPDATE stops SET also_listed_as=? WHERE place_id='chukje'", original.get("also_listed_as"));
+            jdbc.update("UPDATE events SET title=? WHERE event_id='soar'", original.get("title"));
+            jdbc.update("UPDATE slots SET source_url=? WHERE slot_id='show'", original.get("source_url"));
         }
     }
 }
