@@ -66,6 +66,10 @@ def run(folder,watch,nodes,hot):
     save(folder/'pairs.json',pairs)
     assert (max(r['F']['size'] for r in records)+2048)*50*106<1.5e9
     groups=[(10,'FGD'),(50,'GD')] if nodes==1 and hot==500 else [(10,'GD')]
+    if hot!=500:
+        for case in 'GD':
+            window(folder,watch,case,10,15,'pilot')
+        groups=[]
     for rate,cases in groups:
         for i in range(4):
             order=cases[max(0,i-1):]+cases[:max(0,i-1)]
