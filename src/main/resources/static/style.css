@@ -68,3 +68,6 @@ p { margin:12px; color:#52625e; font-size:14px }
   .pin:not(.active) b { display:none }
   #reset { top:10px; left:10px; padding:8px }
 }
+#publication { margin:4px 24px 14px; padding:12px 14px; font-size:13px; line-height:1.65; color:var(--accent); background:var(--light); border-radius:10px; overflow-wrap:anywhere }
+#times[hidden] { display:none }
+.landmark { color:#405955; font-size:13px; font-weight:600; padding:3px 7px; background:#ffffffd9; border-radius:5px }

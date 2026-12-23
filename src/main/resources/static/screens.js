@@ -41,10 +41,11 @@ globalThis.Screens = (() => {
   async function read(q,send,latest) {
     if (q.mode==='G') return {...await send('g'),version:'G',recovered:false};
     try {
-      const a=await send('a');
+      const reverse=q.first==='b';
+      const first=await send(reverse?'b':'a');
       if (!latest()) return;
-      const b=await send('b',q.mode==='P'?a.version:undefined);
-      return assemble(q,[a,b]);
+      const second=await send(reverse?'a':'b',q.mode==='P'?first.version:undefined);
+      return assemble(q,reverse?[second,first]:[first,second]);
     } catch (e) {
       if (!latest()) return;
       return assemble(q,[await send('full')],true);

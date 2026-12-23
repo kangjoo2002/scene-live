@@ -1,0 +1,85 @@
+package live.scene;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import java.util.Map;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.web.server.ResponseStatusException;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.utility.DockerImageName;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+@ActiveProfiles({"spatial","consistency"})
+@Testcontainers
+class ConsistencyTest {
+    @Container
+    static PostgreSQLContainer<?> db = new PostgreSQLContainer<>(DockerImageName
+            .parse("scene-native-db:17.12-3.6.4").asCompatibleSubstituteFor("postgres"));
+
+    @DynamicPropertySource
+    static void database(DynamicPropertyRegistry properties) {
+        properties.add("spring.datasource.url", db::getJdbcUrl);
+        properties.add("spring.datasource.username", db::getUsername);
+        properties.add("spring.datasource.password", db::getPassword);
+    }
+
+    @Autowired Publication publication;
+    @Autowired ScreenController screen;
+    @Autowired JdbcTemplate jdbc;
+
+    @BeforeAll
+    static void setup(@Autowired JdbcTemplate db) throws Exception {
+        for (var name : new String[]{"v2/generation","v3/schema","v3/fixture"})
+            db.execute(Files.readString(Path.of("bench/"+name+".sql")));
+    }
+
+    long head() {
+        return jdbc.queryForObject("SELECT coalesce(version,0) FROM head", Long.class);
+    }
+
+    ScreenController.Piece piece(String part, long version) throws Exception {
+        return screen.read(part,Map.of("screen","test","bbox","126.91,37.54,126.93,37.56",
+                "at","2031-01-01T12:00:00+09:00","mode","P","version",String.valueOf(version)),
+                new MockHttpServletResponse());
+    }
+
+    @Test
+    void pinAndExpire() throws Exception {
+        long start=publication.publish(UUID.randomUUID(),head(),"prism",false).version();
+        assertEquals("prism",piece("a",start).pins().getFirst().id());
+        publication.publish(UUID.randomUUID(),start,"ff",false);
+        assertTrue(piece("b",start).pins().isEmpty());
+        assertEquals("ff",piece("b",0).pins().getFirst().id());
+        publication.publish(UUID.randomUUID(),head(),"far",false);
+        publication.publish(UUID.randomUUID(),head(),"zero",false);
+        assertEquals(410,assertThrows(ResponseStatusException.class,()->piece("b",start)).getStatusCode().value());
+    }
+
+    @Test
+    void rollbackAndReplay() throws Exception {
+        long start=publication.publish(UUID.randomUUID(),head(),"prism",false).version();
+        UUID id=UUID.randomUUID();
+        assertThrows(ResponseStatusException.class,()->publication.publish(id,start,"ff",true));
+        assertEquals(start,head());
+        assertEquals("prism",jdbc.queryForObject("SELECT place_id FROM slots WHERE slot_id='transfer-slot'",String.class));
+        long winner=publication.publish(id,start,"ff",false).version();
+        assertEquals(winner,publication.publish(id,start,"ff",false).version());
+        assertThrows(ResponseStatusException.class,()->publication.publish(id,start,"prism",false));
+        assertThrows(ResponseStatusException.class,()->publication.publish(UUID.randomUUID(),start,"prism",false));
+        assertEquals(winner,head());
+    }
+}

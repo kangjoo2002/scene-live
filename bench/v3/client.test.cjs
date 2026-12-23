@@ -33,3 +33,12 @@ test('one full retry on mixed version or expiry, never retry an old request',asy
   await assert.rejects(Screens.read(q,async()=>{count++;throw Error()},()=>true));
   assert.equal(count,3);
 });
+test('a first empty B fixes the version of A',async()=>{
+  const calls=[];
+  const result=await Screens.read({...q,mode:'P',first:'b'},async(name,version)=>{
+    calls.push([name,version]);
+    return part(name,9);
+  },()=>true);
+  assert.deepEqual(calls,[['b',undefined],['a',9]]);
+  assert.equal(result.version,9);
+});

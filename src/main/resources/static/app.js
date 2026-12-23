@@ -256,5 +256,30 @@ document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => {
   kind = b.dataset.kind;
   refresh();
 });
+function transferDemo() {
+  replay = true;
+  guide = {pins:[{lon:126.91,lat:37.54},{lon:126.93,lat:37.56}]};
+  $('player').hidden = false;
+  $('time').value = '2031-01-01T12:00';
+  $('times').hidden = true;
+  $('source').hidden = true;
+  $('date').textContent = '홍대  /  합성 공연 · 2031. 01. 01.';
+  $('title').textContent = '공연장 이전 실험';
+  document.querySelector('.archive').textContent = '실험 화면';
+  document.querySelector('nav').replaceChildren(...['G','R','P'].map((key,i)=>{
+    const b=element('button',['전체 조회','버전 검사','버전 고정'][i]);
+    b.setAttribute('aria-pressed',mode===key);
+    b.onclick=()=>location.search='mode='+key+'&demo=transfer';
+    return b;
+  }));
+  for (const [name,lon,lat] of [['프리즘홀',126.9175924,37.5516443],['클럽 FF',126.922326,37.5502751]]) {
+    const label=element('span',name,'landmark');
+    new maplibregl.Marker({element:label,anchor:'top',offset:[0,10]}).setLngLat([lon,lat]).addTo(map);
+  }
+  $('reset').onclick=()=>map.fitBounds([[126.91,37.54],[126.93,37.56]],{duration:0});
+  $('reset').click();
+}
+
 map.on('moveend', refresh);
-openEvent(false);
+if (['G','R','P'].includes(mode) && new URLSearchParams(location.search).get('demo')==='transfer') transferDemo();
+else openEvent(false);
