@@ -1,0 +1,2183 @@
+[
+  {
+    "screen": "231c339fcdd4477ba616d59d73043a28",
+    "mode": "V2",
+    "order": "ABW",
+    "A": {
+      "node": "node1",
+      "version": "219",
+      "start": 13653812773981795,
+      "end": 13653812781254622,
+      "tiles": null,
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "B": {
+      "node": "node2",
+      "version": "219",
+      "start": 13653812781332222,
+      "end": 13653812788683889,
+      "tiles": null,
+      "programs": []
+    },
+    "W": {
+      "node": "node3",
+      "version": 206,
+      "start": 13653812864626366,
+      "end": 13653812992233952
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1007",
+        "1011"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1008",
+        "1012"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "864fdd94386f404094e911f686575445",
+    "mode": "V2",
+    "order": "BAW",
+    "B": {
+      "node": "node2",
+      "version": "221",
+      "start": 13653813423914568,
+      "end": 13653813431031674,
+      "tiles": null,
+      "programs": []
+    },
+    "A": {
+      "node": "node1",
+      "version": "221",
+      "start": 13653813431128594,
+      "end": 13653813438889103,
+      "tiles": null,
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "W": {
+      "node": "node3",
+      "version": 208,
+      "start": 13653813519833798,
+      "end": 13653813666396933
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1015",
+        "1019"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1016",
+        "1020"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "98bb03b9e40a438dbfd03570a3529f1d",
+    "mode": "V2",
+    "order": "WAB",
+    "W": {
+      "node": "node3",
+      "version": 210,
+      "start": 13653814127633617,
+      "end": 13653814253898558
+    },
+    "A": {
+      "node": "node1",
+      "version": "224",
+      "start": 13653814254030798,
+      "end": 13653814262629790,
+      "tiles": null,
+      "programs": []
+    },
+    "B": {
+      "node": "node2",
+      "version": "224",
+      "start": 13653814262728190,
+      "end": 13653814269566455,
+      "tiles": null,
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "ff"
+    ],
+    "applied": [
+      "ff"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1023",
+        "1027"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1024",
+        "1028"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "a51e807163dd4627a9aa4ed560f07a48",
+    "mode": "V2",
+    "order": "WBA",
+    "W": {
+      "node": "node3",
+      "version": 212,
+      "start": 13653814718207093,
+      "end": 13653814978098282
+    },
+    "B": {
+      "node": "node2",
+      "version": "226",
+      "start": 13653814978187362,
+      "end": 13653814984639265,
+      "tiles": null,
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "A": {
+      "node": "node1",
+      "version": "226",
+      "start": 13653814984756826,
+      "end": 13653814990785128,
+      "tiles": null,
+      "programs": []
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "ff"
+    ],
+    "applied": [
+      "ff"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1031",
+        "1035"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1032",
+        "1036"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "cdd6210b11a244a2b2b6fc86d9cbf3b5",
+    "mode": "V2",
+    "order": "AWB",
+    "A": {
+      "node": "node1",
+      "version": "227",
+      "start": 13653815436068233,
+      "end": 13653815442681218,
+      "tiles": null,
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "W": {
+      "node": "node3",
+      "version": 214,
+      "start": 13653815519645659,
+      "end": 13653815730570309
+    },
+    "B": {
+      "node": "node2",
+      "version": "228",
+      "start": 13653815730691549,
+      "end": 13653815736806931,
+      "tiles": null,
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism",
+      "ff"
+    ],
+    "applied": [
+      "prism",
+      "ff"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1039",
+        "1043"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1040",
+        "1044"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "3532466fefaf4176a11a7b84cf5f9bc4",
+    "mode": "V2",
+    "order": "BWA",
+    "B": {
+      "node": "node2",
+      "version": "229",
+      "start": 13653816113641867,
+      "end": 13653816119762849,
+      "tiles": null,
+      "programs": []
+    },
+    "W": {
+      "node": "node3",
+      "version": 216,
+      "start": 13653816191822192,
+      "end": 13653816322480309
+    },
+    "A": {
+      "node": "node1",
+      "version": "230",
+      "start": 13653816322605590,
+      "end": 13653816329305974,
+      "tiles": null,
+      "programs": []
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [],
+    "applied": [],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1047",
+        "1051"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1048",
+        "1052"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "8f9c8b708c9847a5b35d22be0ffac693",
+    "mode": "R",
+    "order": "ABW",
+    "A": {
+      "node": "node1",
+      "version": 231,
+      "start": 13653816690454333,
+      "end": 13653816719894800,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "B": {
+      "node": "node2",
+      "version": 231,
+      "start": 13653816720039521,
+      "end": 13653816749140227,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": []
+    },
+    "W": {
+      "node": "node3",
+      "version": 218,
+      "start": 13653816830373524,
+      "end": 13653816957981070
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1055",
+        "1059"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1056",
+        "1060"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "0d1dcb58401748d0804bee154bb8e68f",
+    "mode": "R",
+    "order": "BAW",
+    "B": {
+      "node": "node2",
+      "version": 233,
+      "start": 13653817346077526,
+      "end": 13653817364602314,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": []
+    },
+    "A": {
+      "node": "node1",
+      "version": 233,
+      "start": 13653817364711914,
+      "end": 13653817382942421,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "W": {
+      "node": "node3",
+      "version": 220,
+      "start": 13653817459298700,
+      "end": 13653817649596554
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1063",
+        "1067"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1064",
+        "1068"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "14674dd4540c47c3b84df99eb8f09b72",
+    "mode": "R",
+    "order": "WAB",
+    "W": {
+      "node": "node3",
+      "version": 222,
+      "start": 13653818124545888,
+      "end": 13653818249869826
+    },
+    "A": {
+      "node": "node1",
+      "version": 236,
+      "start": 13653818249999426,
+      "end": 13653818268818655,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": []
+    },
+    "B": {
+      "node": "node2",
+      "version": 236,
+      "start": 13653818268950856,
+      "end": 13653818287262202,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "ff"
+    ],
+    "applied": [
+      "ff"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1071",
+        "1075"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1072",
+        "1076"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "36c6b650ff28442d981d350d05712e88",
+    "mode": "R",
+    "order": "WBA",
+    "W": {
+      "node": "node3",
+      "version": 224,
+      "start": 13653818755294951,
+      "end": 13653818881701813
+    },
+    "B": {
+      "node": "node2",
+      "version": 238,
+      "start": 13653818881818973,
+      "end": 13653818899543398,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "A": {
+      "node": "node1",
+      "version": 238,
+      "start": 13653818899663758,
+      "end": 13653818916689220,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": []
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "ff"
+    ],
+    "applied": [
+      "ff"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1079",
+        "1083"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1080",
+        "1084"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "e50def45bd90405bbc8dda10d09bc7fd",
+    "mode": "R",
+    "order": "AWB",
+    "A": {
+      "node": "node1",
+      "version": 239,
+      "start": 13653819337482397,
+      "end": 13653819355960104,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "W": {
+      "node": "node3",
+      "version": 226,
+      "start": 13653819429348012,
+      "end": 13653819660658897
+    },
+    "B": {
+      "node": "node2",
+      "version": 240,
+      "start": 13653819660785097,
+      "end": 13653819678825963,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "ff",
+      "prism"
+    ],
+    "applied": [
+      "ff"
+    ],
+    "retry": 1,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1087",
+        "1091"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1088",
+        "1092"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "de2637b425d84e178ff522f5088a94f7",
+    "mode": "R",
+    "order": "BWA",
+    "B": {
+      "node": "node2",
+      "version": 241,
+      "start": 13653820058414109,
+      "end": 13653820075420411,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": []
+    },
+    "W": {
+      "node": "node3",
+      "version": 228,
+      "start": 13653820146881912,
+      "end": 13653820273532334
+    },
+    "A": {
+      "node": "node1",
+      "version": 242,
+      "start": 13653820273660575,
+      "end": 13653820290726157,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": []
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [],
+    "applied": [
+      "ff"
+    ],
+    "retry": 1,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1095",
+        "1099"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1096",
+        "1100"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "11a61737792849548ee7ff426f6fb343",
+    "mode": "P",
+    "order": "ABW",
+    "A": {
+      "node": "node1",
+      "version": 229,
+      "start": 13653820671274506,
+      "end": 13653820699125888,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "B": {
+      "node": "node2",
+      "version": 229,
+      "start": 13653820699255569,
+      "end": 13653820721341729,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": []
+    },
+    "W": {
+      "node": "node3",
+      "version": 230,
+      "start": 13653820796227803,
+      "end": 13653820973117248
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1103",
+        "1107"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1104",
+        "1108"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "072c0ffe229c46058b1d4f8d986b7a16",
+    "mode": "P",
+    "order": "BAW",
+    "B": {
+      "node": "node2",
+      "version": 231,
+      "start": 13653821560396153,
+      "end": 13653821569130904,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": []
+    },
+    "A": {
+      "node": "node1",
+      "version": 231,
+      "start": 13653821569238785,
+      "end": 13653821578266058,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "W": {
+      "node": "node3",
+      "version": 232,
+      "start": 13653821657789028,
+      "end": 13653821973704222
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1111",
+        "1115"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1112",
+        "1116"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "61456ccb549b40ebb094c057bfd8f971",
+    "mode": "P",
+    "order": "WAB",
+    "W": {
+      "node": "node3",
+      "version": 234,
+      "start": 13653822423315943,
+      "end": 13653822546154552
+    },
+    "A": {
+      "node": "node1",
+      "version": 234,
+      "start": 13653822546282832,
+      "end": 13653822553623979,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": []
+    },
+    "B": {
+      "node": "node2",
+      "version": 234,
+      "start": 13653822553747739,
+      "end": 13653822567723390,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "ff"
+    ],
+    "applied": [
+      "ff"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1119",
+        "1123"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1120",
+        "1124"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "0be29fb3b3f04e6e9c1e36bb19adf1ca",
+    "mode": "P",
+    "order": "WBA",
+    "W": {
+      "node": "node3",
+      "version": 236,
+      "start": 13653823017428352,
+      "end": 13653823143407012
+    },
+    "B": {
+      "node": "node2",
+      "version": 236,
+      "start": 13653823143543013,
+      "end": 13653823191476308,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": [
+        [
+          "ff",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "A": {
+      "node": "node1",
+      "version": 236,
+      "start": 13653823191571988,
+      "end": 13653823199501737,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": []
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "ff"
+    ],
+    "applied": [
+      "ff"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1127",
+        "1131"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1128",
+        "1132"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "b2edea2532cf4f7f8b2600843fca2f03",
+    "mode": "P",
+    "order": "AWB",
+    "A": {
+      "node": "node1",
+      "version": 237,
+      "start": 13653823578668162,
+      "end": 13653823586335230,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "W": {
+      "node": "node3",
+      "version": 238,
+      "start": 13653823661054222,
+      "end": 13653823781684783
+    },
+    "B": {
+      "node": "node2",
+      "version": 237,
+      "start": 13653823781862183,
+      "end": 13653823789364971,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": []
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1135",
+        "1139"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1136",
+        "1140"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  },
+  {
+    "screen": "14fccb93f4a547eb9b250c0f4b9eb1ca",
+    "mode": "P",
+    "order": "BWA",
+    "B": {
+      "node": "node2",
+      "version": 239,
+      "start": 13653824170881564,
+      "end": 13653824177802349,
+      "tiles": [
+        "16/55871/25380",
+        "16/55871/25381",
+        "16/55871/25382",
+        "16/55871/25383",
+        "16/55871/25384",
+        "16/55871/25385",
+        "16/55873/25380",
+        "16/55873/25381",
+        "16/55873/25382",
+        "16/55873/25383",
+        "16/55873/25384",
+        "16/55873/25385"
+      ],
+      "programs": []
+    },
+    "W": {
+      "node": "node3",
+      "version": 240,
+      "start": 13653824255672233,
+      "end": 13653824377923320
+    },
+    "A": {
+      "node": "node1",
+      "version": 239,
+      "start": 13653824378070480,
+      "end": 13653824385236227,
+      "tiles": [
+        "16/55872/25380",
+        "16/55872/25381",
+        "16/55872/25382",
+        "16/55872/25383",
+        "16/55872/25384",
+        "16/55872/25385",
+        "16/55874/25380",
+        "16/55874/25381",
+        "16/55874/25382",
+        "16/55874/25383",
+        "16/55874/25384",
+        "16/55874/25385"
+      ],
+      "programs": [
+        [
+          "prism",
+          "transfer-event",
+          "transfer-slot"
+        ]
+      ]
+    },
+    "before": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "prism",
+          "label": "프리즘홀",
+          "address": "서울 마포구 양화로12길 6 지하 1층",
+          "lon": 126.9175924,
+          "lat": 37.5516443,
+          "alias": null,
+          "source": "https://mticket.interpark.com/Place/Detail?placeCode=17000662",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "at": "2031-01-01T03:00:00Z",
+      "pins": [
+        {
+          "id": "ff",
+          "label": "클럽 FF",
+          "address": "서울 마포구 와우산로17길 12 지하 1층",
+          "lon": 126.922326,
+          "lat": 37.5502751,
+          "alias": null,
+          "source": "https://comeup.asia/venues/venue-clubff",
+          "programs": [
+            {
+              "id": "transfer-slot",
+              "eventId": "transfer-event",
+              "title": "공연장 이전 실험",
+              "kind": "LIVE",
+              "start": "2031-01-01T02:00:00Z",
+              "end": "2031-01-01T04:00:00Z",
+              "source": "about:blank"
+            }
+          ]
+        }
+      ]
+    },
+    "raw": [
+      "prism"
+    ],
+    "applied": [
+      "prism"
+    ],
+    "retry": 0,
+    "changed": {
+      "2031-01-01T03:00:00Z/ALL/16/55872/25382": [
+        "1143",
+        "1147"
+      ],
+      "2031-01-01T03:00:00Z/ALL/16/55873/25382": [
+        "1144",
+        "1148"
+      ]
+    },
+    "reused": [
+      "230",
+      "230"
+    ]
+  }
+]

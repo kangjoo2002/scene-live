@@ -1,0 +1,184 @@
+{
+  "20261223T111800Z-preflight-1b0833": {
+    "commit": "b778177c75f94dc549e3e62cf86218ff97351957",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "baccfa126fb24b7a330def39688f07df0d5920d30e48da5e52e02658679d2a13",
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:17:34.984721633Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:acdb98c3c86a1a073efd6f152db98eddf08d941586500c9d5738ff4b23a7d29c",
+        "boot": "2026-12-23T11:17:11.157508503Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:acdb98c3c86a1a073efd6f152db98eddf08d941586500c9d5738ff4b23a7d29c",
+        "boot": "2026-12-23T11:17:11.279004528Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:acdb98c3c86a1a073efd6f152db98eddf08d941586500c9d5738ff4b23a7d29c",
+        "boot": "2026-12-23T11:17:11.4025054Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:97c9384cf0c3c5adba13dd2450fb42d234f7c40d70fc3d53e15c5a611c13362b",
+        "boot": "2026-12-23T11:17:08.536211535Z"
+      }
+    },
+    "availableMinKiB": 22913480
+  },
+  "20261223T111901Z-load-e4d345": {
+    "commit": "241abaa0ccd8de16bfe7b195ebe83f3dd1f4c3d3",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "baccfa126fb24b7a330def39688f07df0d5920d30e48da5e52e02658679d2a13",
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:17:34.984721633Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:acdb98c3c86a1a073efd6f152db98eddf08d941586500c9d5738ff4b23a7d29c",
+        "boot": "2026-12-23T11:17:11.157508503Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:acdb98c3c86a1a073efd6f152db98eddf08d941586500c9d5738ff4b23a7d29c",
+        "boot": "2026-12-23T11:17:11.279004528Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:acdb98c3c86a1a073efd6f152db98eddf08d941586500c9d5738ff4b23a7d29c",
+        "boot": "2026-12-23T11:17:11.4025054Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:97c9384cf0c3c5adba13dd2450fb42d234f7c40d70fc3d53e15c5a611c13362b",
+        "boot": "2026-12-23T11:17:08.536211535Z"
+      }
+    },
+    "availableMinKiB": 22761988,
+    "end": {
+      "head": 193,
+      "revision": 207,
+      "source": "prism",
+      "path": "west",
+      "success": 193,
+      "versions": 3,
+      "refs": 1782,
+      "bodies": 598,
+      "bodyBytes": 202426,
+      "oldOnlyBytes": 3539,
+      "relationBytes": 5849088
+    }
+  },
+  "20261223T113113Z-consistency-e904ea": {
+    "commit": "791f96d83ab22e01d8df4bcda65722eab1c83990",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "54e06718f5be803c64a7410aa616aeaef6653add3951c6ed85a6d9d84f8d4dc9",
+    "images": {
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:70ad489cc5a1394c7e4821eb2fa83f25a208b7a81a498f660878b45aa76fe158",
+        "boot": "2026-12-23T11:30:32.097085605Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:70ad489cc5a1394c7e4821eb2fa83f25a208b7a81a498f660878b45aa76fe158",
+        "boot": "2026-12-23T11:30:32.220531615Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:70ad489cc5a1394c7e4821eb2fa83f25a208b7a81a498f660878b45aa76fe158",
+        "boot": "2026-12-23T11:30:32.33984505Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:17:34.984721633Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:97c9384cf0c3c5adba13dd2450fb42d234f7c40d70fc3d53e15c5a611c13362b",
+        "boot": "2026-12-23T11:17:08.536211535Z"
+      }
+    },
+    "availableMinKiB": 22907380,
+    "end": {
+      "head": 265,
+      "revision": 282,
+      "source": "prism",
+      "path": "west",
+      "success": 262,
+      "versions": 3,
+      "refs": 1782,
+      "bodies": 596,
+      "bodyBytes": 200505,
+      "oldOnlyBytes": 1606,
+      "relationBytes": 8560640
+    }
+  },
+  "20261223T113141Z-browser-7c7141": {
+    "commit": "791f96d83ab22e01d8df4bcda65722eab1c83990",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "54e06718f5be803c64a7410aa616aeaef6653add3951c6ed85a6d9d84f8d4dc9",
+    "images": {
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:70ad489cc5a1394c7e4821eb2fa83f25a208b7a81a498f660878b45aa76fe158",
+        "boot": "2026-12-23T11:30:32.097085605Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:70ad489cc5a1394c7e4821eb2fa83f25a208b7a81a498f660878b45aa76fe158",
+        "boot": "2026-12-23T11:30:32.220531615Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:70ad489cc5a1394c7e4821eb2fa83f25a208b7a81a498f660878b45aa76fe158",
+        "boot": "2026-12-23T11:30:32.33984505Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:17:34.984721633Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:97c9384cf0c3c5adba13dd2450fb42d234f7c40d70fc3d53e15c5a611c13362b",
+        "boot": "2026-12-23T11:17:08.536211535Z"
+      }
+    },
+    "availableMinKiB": 22845844
+  }
+}

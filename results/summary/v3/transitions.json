@@ -1,0 +1,245 @@
+{
+  "moves": [
+    {
+      "test": "move-Pa-expire",
+      "ack": 1798025539488,
+      "firstState": {
+        "id": "ff",
+        "recovered": true,
+        "version": 294
+      },
+      "rendered": [
+        "ff",
+        "ff"
+      ],
+      "firstNewPaintMs": 1421,
+      "nextStartMs": 1424.2001953125,
+      "nextResponseMs": 1455.900146484375,
+      "nextPaintMs": 1471.7001953125,
+      "calls": [
+        {
+          "node": "node1",
+          "start": 1798025538797.5,
+          "status": 200,
+          "version": 274
+        },
+        {
+          "node": "node2",
+          "start": 1798025540839.8,
+          "status": 410,
+          "version": null
+        },
+        {
+          "node": "node2",
+          "start": 1798025540857.6,
+          "status": 200,
+          "version": 294
+        },
+        {
+          "node": "node1",
+          "start": 1798025540912.2002,
+          "status": 200,
+          "version": 277
+        },
+        {
+          "node": "node2",
+          "start": 1798025540927.9001,
+          "status": 200,
+          "version": 277
+        }
+      ]
+    },
+    {
+      "test": "move-Pa",
+      "ack": 1798025535605,
+      "firstState": {
+        "id": "prism",
+        "recovered": false,
+        "version": 270
+      },
+      "rendered": [
+        "prism",
+        "ff"
+      ],
+      "firstNewPaintMs": 74.699951171875,
+      "nextStartMs": 26,
+      "nextResponseMs": 56.89990234375,
+      "nextPaintMs": 74.699951171875,
+      "calls": [
+        {
+          "node": "node1",
+          "start": 1798025534753.6,
+          "status": 200,
+          "version": 270
+        },
+        {
+          "node": "node2",
+          "start": 1798025535606.5,
+          "status": 200,
+          "version": 270
+        },
+        {
+          "node": "node1",
+          "start": 1798025535631,
+          "status": 200,
+          "version": 271
+        },
+        {
+          "node": "node2",
+          "start": 1798025535645.2,
+          "status": 200,
+          "version": 271
+        }
+      ]
+    },
+    {
+      "test": "move-Pb",
+      "ack": 1798025537507,
+      "firstState": {
+        "id": "prism",
+        "recovered": false,
+        "version": 272
+      },
+      "rendered": [
+        "prism",
+        "ff"
+      ],
+      "firstNewPaintMs": 76.300048828125,
+      "nextStartMs": 32.800048828125,
+      "nextResponseMs": 68.800048828125,
+      "nextPaintMs": 76.300048828125,
+      "calls": [
+        {
+          "node": "node2",
+          "start": 1798025536755.5,
+          "status": 200,
+          "version": 272
+        },
+        {
+          "node": "node1",
+          "start": 1798025537510,
+          "status": 200,
+          "version": 272
+        },
+        {
+          "node": "node2",
+          "start": 1798025537539.8,
+          "status": 200,
+          "version": 273
+        },
+        {
+          "node": "node1",
+          "start": 1798025537557.8,
+          "status": 200,
+          "version": 273
+        }
+      ]
+    },
+    {
+      "test": "move-Ra",
+      "ack": 1798025531464,
+      "firstState": {
+        "id": "ff",
+        "recovered": true,
+        "version": 284
+      },
+      "rendered": [
+        "ff",
+        "ff"
+      ],
+      "firstNewPaintMs": 71.199951171875,
+      "nextStartMs": 112.800048828125,
+      "nextResponseMs": 165.800048828125,
+      "nextPaintMs": 188.199951171875,
+      "calls": [
+        {
+          "node": "node1",
+          "start": 1798025530723,
+          "status": 200,
+          "version": 283
+        },
+        {
+          "node": "node2",
+          "start": 1798025531466.8,
+          "status": 200,
+          "version": 284
+        },
+        {
+          "node": "node1",
+          "start": 1798025531494.5,
+          "status": 200,
+          "version": 284
+        },
+        {
+          "node": "node1",
+          "start": 1798025531576.8,
+          "status": 200,
+          "version": 284
+        },
+        {
+          "node": "node2",
+          "start": 1798025531604.9,
+          "status": 200,
+          "version": 284
+        }
+      ]
+    },
+    {
+      "test": "move-Rb",
+      "ack": 1798025533413,
+      "firstState": {
+        "id": "ff",
+        "recovered": true,
+        "version": 286
+      },
+      "rendered": [
+        "ff",
+        "ff"
+      ],
+      "firstNewPaintMs": 75.39990234375,
+      "nextStartMs": 76.89990234375,
+      "nextResponseMs": 123.599853515625,
+      "nextPaintMs": 125.5,
+      "calls": [
+        {
+          "node": "node2",
+          "start": 1798025532726.3,
+          "status": 200,
+          "version": 285
+        },
+        {
+          "node": "node1",
+          "start": 1798025533413.9,
+          "status": 200,
+          "version": 286
+        },
+        {
+          "node": "node3",
+          "start": 1798025533454.8,
+          "status": 200,
+          "version": 286
+        },
+        {
+          "node": "node2",
+          "start": 1798025533489.9,
+          "status": 200,
+          "version": 286
+        },
+        {
+          "node": "node1",
+          "start": 1798025533510,
+          "status": 200,
+          "version": 286
+        }
+      ]
+    }
+  ],
+  "stale": {
+    "retained": true,
+    "text": "갱신 실패 · 이전 화면 유지",
+    "attempts": 2,
+    "markers": 1,
+    "list": 1,
+    "draws": 2
+  }
+}

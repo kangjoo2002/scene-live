@@ -65,7 +65,8 @@ def run(mode,order,titles=False):
     assert all(results[a]['end']<=results[b]['start'] for a,b in zip(order,order[1:]))
     assert [results[k]['node'] for k in 'ABW']==['node1','node2','node3']
     a,b=results['A'],results['B']
-    raw=sorted(a['pins']+b['pins'],key=lambda p:p['id'])
+    raw=a['pins']+b['pins']
+    if mode!='V2': raw.sort(key=lambda p:p['id'])
     recovery=None
     if mode!='V2':
         full=part(q,'full','R')

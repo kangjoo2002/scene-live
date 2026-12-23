@@ -4,6 +4,7 @@ from urllib.parse import urlencode
 regression()
 with session('preflight') as (folder,watch):
     check_private()
+    upload()
     q=dict(screen='first',bbox=BOX,at=AT,kind='ALL')
     ref=proxy('/api/v1/map?'+urlencode(q))[0]
     for mode in 'RP':
