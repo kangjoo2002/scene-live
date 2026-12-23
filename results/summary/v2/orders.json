@@ -1,0 +1,394 @@
+[
+  {
+    "ff": [
+      [
+        27936,
+        12691
+      ],
+      [
+        55873,
+        25382
+      ]
+    ],
+    "prism": [
+      [
+        27936,
+        12691
+      ],
+      [
+        55872,
+        25382
+      ]
+    ]
+  },
+  {
+    "order": "ABW",
+    "before": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "after": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "observations": [
+      {
+        "role": "A",
+        "node": "node1",
+        "version": 4,
+        "rows": [
+          [
+            "prism",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "B",
+        "node": "node2",
+        "version": 4,
+        "rows": [],
+        "count": 0
+      },
+      {
+        "role": "W",
+        "node": "node3",
+        "version": 5,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      }
+    ],
+    "merged": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "expected": [
+      "prism"
+    ]
+  },
+  {
+    "order": "BAW",
+    "before": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "after": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "observations": [
+      {
+        "role": "B",
+        "node": "node2",
+        "version": 11,
+        "rows": [],
+        "count": 0
+      },
+      {
+        "role": "A",
+        "node": "node1",
+        "version": 11,
+        "rows": [
+          [
+            "prism",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "W",
+        "node": "node3",
+        "version": 12,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      }
+    ],
+    "merged": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "expected": [
+      "prism"
+    ]
+  },
+  {
+    "order": "WAB",
+    "before": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "after": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "observations": [
+      {
+        "role": "W",
+        "node": "node3",
+        "version": 19,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "A",
+        "node": "node1",
+        "version": 19,
+        "rows": [],
+        "count": 0
+      },
+      {
+        "role": "B",
+        "node": "node2",
+        "version": 19,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      }
+    ],
+    "merged": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "expected": [
+      "ff"
+    ]
+  },
+  {
+    "order": "WBA",
+    "before": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "after": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "observations": [
+      {
+        "role": "W",
+        "node": "node3",
+        "version": 26,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "B",
+        "node": "node2",
+        "version": 26,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "A",
+        "node": "node1",
+        "version": 26,
+        "rows": [],
+        "count": 0
+      }
+    ],
+    "merged": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "expected": [
+      "ff"
+    ]
+  },
+  {
+    "order": "AWB",
+    "before": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "after": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "observations": [
+      {
+        "role": "A",
+        "node": "node1",
+        "version": 32,
+        "rows": [
+          [
+            "prism",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "W",
+        "node": "node3",
+        "version": 33,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "B",
+        "node": "node2",
+        "version": 33,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      }
+    ],
+    "merged": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ],
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "expected": [
+      "prism",
+      "ff"
+    ]
+  },
+  {
+    "order": "BWA",
+    "before": [
+      [
+        "prism",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "after": [
+      [
+        "ff",
+        "transfer-event",
+        "transfer-slot"
+      ]
+    ],
+    "observations": [
+      {
+        "role": "B",
+        "node": "node2",
+        "version": 39,
+        "rows": [],
+        "count": 0
+      },
+      {
+        "role": "W",
+        "node": "node3",
+        "version": 40,
+        "rows": [
+          [
+            "ff",
+            "transfer-event",
+            "transfer-slot"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "role": "A",
+        "node": "node1",
+        "version": 40,
+        "rows": [],
+        "count": 0
+      }
+    ],
+    "merged": [],
+    "expected": []
+  }
+]

@@ -1,0 +1,664 @@
+{
+  "20261222T235425Z-static-d6f86b": {
+    "commit": "a66dd6397af1d68b6bdc1663827a069b3ea539fc",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "7a13a8df5fe3f1f0fb4f597ae5191ead020e5c842adcd9bb10e55d4ab4ae5093",
+    "images": {
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:c8c79667bb7c27e09f2ad6793d9500375f9fca3a5c9ad0e86b53051d546883a9",
+        "boot": "2026-12-22T23:53:57.593915268Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "static": [
+      {
+        "size": 65642,
+        "sha": "597353b8a89c3d21a26cc436e8d806b0190aa1ed477350a492f3a8a7af077c78"
+      },
+      {
+        "size": 66071,
+        "sha": "975563841a17e3b7d2d04c54a5396eecf09f61c4516ad11131d1aebe9fb26390"
+      },
+      {
+        "size": 65642,
+        "sha": "597353b8a89c3d21a26cc436e8d806b0190aa1ed477350a492f3a8a7af077c78"
+      },
+      {
+        "size": 6597,
+        "sha": "597353b8a89c3d21a26cc436e8d806b0190aa1ed477350a492f3a8a7af077c78"
+      }
+    ],
+    "alarms": 0,
+    "minAvailableMiB": 22764.50390625
+  },
+  "20261222T235925Z-api1x500-a4a867": {
+    "commit": "a7cb63e1989a47f74e09ad63cb45773c0f34c038",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:ff2ce803eeb3af4e0c17f5b2d2b9b192c65bdc81f82fbbe70bddee5756647b3d",
+        "boot": "2026-12-22T23:59:14.399821616Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22747.3671875
+  },
+  "20261223T000832Z-edges-5779fb": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:ff2ce803eeb3af4e0c17f5b2d2b9b192c65bdc81f82fbbe70bddee5756647b3d",
+        "boot": "2026-12-22T23:59:14.399821616Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "edges": [
+      {
+        "change": {},
+        "g": 292,
+        "t": 292,
+        "d": 119,
+        "full": false
+      },
+      {
+        "change": {
+          "kind": "LIVE"
+        },
+        "g": 292,
+        "t": 292,
+        "d": 317,
+        "full": true
+      },
+      {
+        "change": {
+          "at": "2026-12-13T02:00:00+09:00"
+        },
+        "g": 56,
+        "t": 56,
+        "d": 89,
+        "full": true
+      },
+      {
+        "change": {
+          "at": "2026-12-13T00:30:00+09:00"
+        },
+        "g": 298,
+        "t": 298,
+        "d": 324,
+        "full": true
+      },
+      {
+        "change": {
+          "version": "old"
+        },
+        "g": 292,
+        "t": 292,
+        "d": 317,
+        "full": true
+      },
+      {
+        "change": {
+          "previous": null
+        },
+        "g": 292,
+        "t": 292,
+        "d": 317,
+        "full": true
+      }
+    ],
+    "alarms": 0,
+    "minAvailableMiB": 22750.515625
+  },
+  "20261223T002425Z-chromeGT-0ea2cb": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:ff2ce803eeb3af4e0c17f5b2d2b9b192c65bdc81f82fbbe70bddee5756647b3d",
+        "boot": "2026-12-22T23:59:14.399821616Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22732.38671875
+  },
+  "20261223T002445Z-tiles100000-26b1ad": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node1": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:ff2ce803eeb3af4e0c17f5b2d2b9b192c65bdc81f82fbbe70bddee5756647b3d",
+        "boot": "2026-12-22T23:59:14.399821616Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22656.7578125
+  },
+  "20261223T002924Z-api3x500-22e6a0": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:e5fdfb41fe3a5736235e192ad85b23a38cfc39559830cf94b751af1eeff2707d",
+        "boot": "2026-12-23T00:28:56.252798534Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:e5fdfb41fe3a5736235e192ad85b23a38cfc39559830cf94b751af1eeff2707d",
+        "boot": "2026-12-23T00:28:56.365935073Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:e5fdfb41fe3a5736235e192ad85b23a38cfc39559830cf94b751af1eeff2707d",
+        "boot": "2026-12-23T00:28:56.483962549Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22397.87109375
+  },
+  "20261223T003314Z-multi-df7502": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:e5fdfb41fe3a5736235e192ad85b23a38cfc39559830cf94b751af1eeff2707d",
+        "boot": "2026-12-23T00:28:56.252798534Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:e5fdfb41fe3a5736235e192ad85b23a38cfc39559830cf94b751af1eeff2707d",
+        "boot": "2026-12-23T00:28:56.365935073Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:e5fdfb41fe3a5736235e192ad85b23a38cfc39559830cf94b751af1eeff2707d",
+        "boot": "2026-12-23T00:28:56.483962549Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "chain": [
+      {
+        "node": "node3",
+        "index": 0,
+        "pins": 174,
+        "version": "1",
+        "delta": false
+      },
+      {
+        "node": "node2",
+        "index": 1,
+        "pins": 182,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node1",
+        "index": 2,
+        "pins": 200,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node3",
+        "index": 3,
+        "pins": 196,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node2",
+        "index": 4,
+        "pins": 184,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node1",
+        "index": 5,
+        "pins": 175,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node3",
+        "index": 6,
+        "pins": 171,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node2",
+        "index": 7,
+        "pins": 171,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node1",
+        "index": 8,
+        "pins": 168,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node3",
+        "index": 9,
+        "pins": 165,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node2",
+        "index": 10,
+        "pins": 176,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node1",
+        "index": 11,
+        "pins": 165,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node3",
+        "index": 12,
+        "pins": 168,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node2",
+        "index": 13,
+        "pins": 171,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node1",
+        "index": 14,
+        "pins": 171,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node3",
+        "index": 15,
+        "pins": 175,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node2",
+        "index": 16,
+        "pins": 184,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node1",
+        "index": 17,
+        "pins": 196,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node3",
+        "index": 18,
+        "pins": 200,
+        "version": "1",
+        "delta": true
+      },
+      {
+        "node": "node2",
+        "index": 19,
+        "pins": 182,
+        "version": "1",
+        "delta": true
+      }
+    ],
+    "alarms": 0,
+    "minAvailableMiB": 22364.20703125
+  },
+  "20261223T003343Z-corner-cc1c5f": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:51cb34586eea5a52b45338b3c6b45a938db551c03910520fc7d2a2fdaa00f69b",
+        "boot": "2026-12-23T00:33:32.77163377Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "corner": [
+      {
+        "step": 0,
+        "stats": "2,2,20041874,0,4,2,4",
+        "version": "47",
+        "full": true,
+        "sha": "3d9bf6451c2cb85a89806d727bd21ac0dbfec5e5715a9607802131a3b84d3f39"
+      },
+      {
+        "step": 1,
+        "stats": "1,0,480201,4,0,2,4",
+        "version": "47",
+        "full": false,
+        "sha": "3d9bf6451c2cb85a89806d727bd21ac0dbfec5e5715a9607802131a3b84d3f39"
+      },
+      {
+        "step": 2,
+        "stats": "2,2,13233888,0,4,4,8",
+        "version": "48",
+        "full": true,
+        "sha": "e3b50469749998233a78f02088e981a1943dc08cd0021dc31c5bb39c726d36e0"
+      }
+    ],
+    "alarms": 0,
+    "minAvailableMiB": 22751.8515625
+  },
+  "20261223T003350Z-seed100000x1500-8a1049": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": {
+      "counts": "1000|50000|100000|47500\n",
+      "tables": "events|1002|0|253952\nplaces|50007|0|22036480\nslots|100002|0|31375360\nstops|50007|0|9289728"
+    },
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:51cb34586eea5a52b45338b3c6b45a938db551c03910520fc7d2a2fdaa00f69b",
+        "boot": "2026-12-23T00:33:32.77163377Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22734.2421875
+  },
+  "20261223T003407Z-api1x1500-942328": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:51cb34586eea5a52b45338b3c6b45a938db551c03910520fc7d2a2fdaa00f69b",
+        "boot": "2026-12-23T00:33:32.77163377Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22722.6484375
+  },
+  "20261223T003456Z-seed10000x500-800b36": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": {
+      "counts": "100|5000|10000|4750\n",
+      "tables": "events|102|0|122880\nplaces|5007|0|7897088\nslots|10002|0|22274048\nstops|5007|0|6938624"
+    },
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:51cb34586eea5a52b45338b3c6b45a938db551c03910520fc7d2a2fdaa00f69b",
+        "boot": "2026-12-23T00:33:32.77163377Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22712.44921875
+  },
+  "20261223T003548Z-chromeFGD-8a3cf8": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:51cb34586eea5a52b45338b3c6b45a938db551c03910520fc7d2a2fdaa00f69b",
+        "boot": "2026-12-23T00:33:32.77163377Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22713.87890625
+  },
+  "20261223T003616Z-seed1000000x500-b1847c": {
+    "commit": "7748912269f5e3ff1acf27fbfda3452dbef897ae",
+    "timezone": "UTC",
+    "seed": {
+      "counts": "10000|500000|1000000|475000\n",
+      "tables": "events|10002|0|1359872\nplaces|500007|5000|124395520\nslots|1000002|0|205062144\nstops|500007|0|59662336"
+    },
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:51cb34586eea5a52b45338b3c6b45a938db551c03910520fc7d2a2fdaa00f69b",
+        "boot": "2026-12-23T00:33:32.77163377Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22642.44921875
+  },
+  "20261223T003726Z-tiles1000000-7b15ec": {
+    "commit": "8bf09a16045fdf70c4b4daabf4d0f298a02dc32a",
+    "timezone": "UTC",
+    "seed": 731,
+    "jar": "e4affa198774fe5d07a5949bc37f61dc2c885ff7db57f0f956b41d303b0e4eec",
+    "images": {
+      "node2": {
+        "cpu": "150000 100000",
+        "ram": 1610612736,
+        "image": "sha256:51cb34586eea5a52b45338b3c6b45a938db551c03910520fc7d2a2fdaa00f69b",
+        "boot": "2026-12-23T00:33:32.77163377Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-22T23:54:07.52942847Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:12db1071af31a1f3910dedab072abd4b6e78d9c045ed89cf6d53a973e2101d89",
+        "boot": "2026-12-22T23:53:02.067717104Z"
+      }
+    },
+    "alarms": 0,
+    "minAvailableMiB": 22564.8203125
+  }
+}

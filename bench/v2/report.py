@@ -14,7 +14,7 @@ def lines(path):
 def write(name,rows):
     if rows:
         with (out/(name+'.csv')).open('w') as f:
-            writer=csv.DictWriter(f,fieldnames=dict.fromkeys(k for r in rows for k in r))
+            writer=csv.DictWriter(f,lineterminator='\n',fieldnames=dict.fromkeys(k for r in rows for k in r))
             writer.writeheader()
             for row in rows:
                 writer.writerow({k:round(v,5) if isinstance(v,float) else v for k,v in row.items()})
