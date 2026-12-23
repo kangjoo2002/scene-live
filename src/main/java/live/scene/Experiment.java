@@ -50,6 +50,11 @@ class Experiment {
         return new Cost(mapped - start, end - mapped, bytes.length, SpatialController.rows(view));
     }
 
+    @PostMapping("/bypass")
+    void bypass(@RequestParam("enabled") boolean enabled) {
+        tiles.bypass(enabled);
+    }
+
     @PostMapping("/cold")
     int clear() throws JsonProcessingException {
         return tiles.clear(json);

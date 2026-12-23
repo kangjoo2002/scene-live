@@ -1,5 +1,6 @@
 services:
   db:
+    command: ["postgres","-c","shared_preload_libraries=pg_stat_statements"]
     image: scene-v4-db:17.12-3.6.4
     environment:
       POSTGRES_PASSWORD: ${BENCH_PASSWORD:?missing private project password}

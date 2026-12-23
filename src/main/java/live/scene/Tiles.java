@@ -32,6 +32,9 @@ class Tiles {
 
     private final Map<Key, List<Row>> cache = new LinkedHashMap<>(128, .75f, true);
     private int retained;
+    private volatile boolean bypass;
+
+    void bypass(boolean value) { bypass = value; }
     private final JdbcClient db;
     private final MapController maps;
 
@@ -71,7 +74,7 @@ class Tiles {
             for (int x = nw.x; x <= se.x; x++) {
                 for (int y = nw.y; y <= se.y; y++) {
                     var tile = new Tile(x, y);
-                    var rows = cache.get(new Key(revision, hour, tile));
+                    var rows = bypass ? null : cache.get(new Key(revision, hour, tile));
                     if (rows == null) missing.put(tile, new ArrayList<>());
                     else parts.put(tile, rows);
                 }
@@ -82,7 +85,7 @@ class Tiles {
             long start = System.nanoTime();
             fetched = fetch(hour, missing);
             elapsed += System.nanoTime() - start;
-            missing.forEach((tile, rows) -> store(new Key(revision, hour, tile), rows));
+            if (!bypass) missing.forEach((tile, rows) -> store(new Key(revision, hour, tile), rows));
         }
         int hits = parts.size();
         parts.putAll(missing);

@@ -101,7 +101,7 @@ function invalidate() {
   applied = null;
 }
 
-async function load(path, done) {
+async function load(path, done, failed) {
   request?.abort();
   const current = request = new AbortController();
   try {
@@ -111,6 +111,7 @@ async function load(path, done) {
     if (request === current) done(body);
   } catch (error) {
     if (request === current && error.name !== 'AbortError') {
+      if (failed) return failed();
       applied = null;
       render([]);
       $('list').textContent = '조회에 실패했습니다. 다시 시도해 주세요.';
@@ -161,7 +162,31 @@ function viewport(target, retry = false) {
   const params = new URLSearchParams(target);
   if (mode !== 'delta') {
     const path = mode === 'tiles' ? 'v2/tiles?' : 'v1/map?';
-    return load(path + params, data => render(data.pins));
+    if (mode === 'tiles') return load(path + params, data => render(data.pins));
+    const same = applied && applied.bbox === target.bbox && applied.at === target.at && applied.kind === target.kind;
+    const notice = $('publication');
+    if (!same) {
+      applied = null;
+      markers.forEach(marker => marker.remove());
+      markers = [];
+      $('list').replaceChildren();
+      $('count').textContent = '조회 중…';
+      notice.hidden = true;
+    }
+    return load(path + params, data => {
+      render(data.pins);
+      applied = target;
+      notice.replaceChildren();
+      notice.hidden = true;
+    }, () => {
+      if (!same) $('count').textContent = '조회 실패';
+      notice.hidden = false;
+      notice.textContent = same ? '갱신 실패 · 이전 결과를 표시하고 있습니다. ' : '현재 조건을 조회하지 못했습니다. ';
+      const retry = element('button','다시 시도');
+      retry.id = 'retry';
+      retry.onclick = refresh;
+      notice.append(retry);
+    });
   }
   const base = retry ? null : applied;
   if (base) {
