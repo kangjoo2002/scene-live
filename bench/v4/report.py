@@ -90,6 +90,10 @@ def main():
         if (d/'cache.jsonl').exists():
             for batch in lines(d/'cache.jsonl'):
                 calls=batch.pop('records')
+                assert all(len([x for x in calls if x['node']==n])<=4 for n in set(x['node'] for x in calls))
+                assert batch['pins']==4 and all(x['rows']==27*x['data'] for x in calls)
+                if batch['case'] in ('warm','restored'):assert all(x['misses']==0 for x in calls)
+                if batch['case'] in ('bypass','distributed','cold'):assert all(x['data']==1 for x in calls)
                 for node in sorted(set(x['node'] for x in calls)):
                     group=[x for x in calls if x['node']==node]
                     total=lambda k:sum(x[k] for x in group)
@@ -98,6 +102,9 @@ def main():
                         p95=percentile([x['ms'] for x in group])))
         for f in d.glob('*/result.json'):
             window=read(f)
+            metrics=read(f.parent/'metrics.json')
+            window['httpFailures']=metrics['http_req_failed']['values']['passes']
+            window['incompleteScreens']=window['failed']-window['httpFailures']
             source=f.parent/('log' if window['inside'] else 'samples')
             usage=[json.loads(l)['cpu'] for l in source.read_text().splitlines() if l.startswith('{"cpu"')]
             windows.append(dict(run=d.name,**window,medianGenerator=statistics.median(usage)))
