@@ -31,6 +31,7 @@ class Tiles {
     record Row(Pin place, Program program) {}
 
     private final Map<Key, List<Row>> cache = new LinkedHashMap<>(128, .75f, true);
+    private final TileLoads loads = new TileLoads();
     private int retained;
     private volatile boolean bypass;
 
@@ -81,7 +82,30 @@ class Tiles {
             }
         }
         int fetched = 0;
-        if (!missing.isEmpty()) {
+        boolean selected = !missing.isEmpty();
+        if (missing.size() == 1 && !bypass) {
+            var tile = missing.keySet().iterator().next();
+            var key = new Key(revision, hour, tile);
+            int[] count = {-1};
+            long start = System.nanoTime();
+            var result = loads.load(key, () -> {
+                synchronized (this) {
+                    var hit = cache.get(key);
+                    if (hit != null) return hit;
+                }
+                count[0] = fetch(hour, missing);
+                var loaded = List.copyOf(missing.get(tile));
+                store(key, loaded);
+                return loaded;
+            }, 1000);
+            long duration = System.nanoTime() - start;
+            selected = count[0] >= 0;
+            if (selected) {
+                elapsed += duration;
+                fetched = count[0];
+            } else response.setHeader("X-Wait-Ns", Long.toString(duration));
+            missing.put(tile, result);
+        } else if (selected) {
             long start = System.nanoTime();
             fetched = fetch(hour, missing);
             elapsed += System.nanoTime() - start;
@@ -101,7 +125,7 @@ class Tiles {
             }
         }
         synchronized (this) {
-            response.setHeader("X-Stats", (missing.isEmpty() ? 1 : 2) + "," + fetched + "," + elapsed
+            response.setHeader("X-Stats", (selected ? 2 : 1) + "," + fetched + "," + elapsed
                     + "," + hits + "," + missing.size() + "," + retained + "," + cache.size());
         }
         return new View(area.at(), List.copyOf(pins.values()));
