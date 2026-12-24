@@ -69,7 +69,7 @@ def percentile(values,p=.95):return sorted(values)[math.ceil(len(values)*p)-1]
 def main():
     out.mkdir(parents=True,exist_ok=True)
     events=[];attemptlog=[];split=[];windows=[];cache=[];browser=[];env={};verify=[]
-    health=[]
+    health=[];cacheRequests=[];orders=[]
     for d in sorted(raw.iterdir()):
         if not (d/'state.json').exists():continue
         env[d.name]=dict(read(d/'state.json'),**read(d/'source.json'))
@@ -80,6 +80,8 @@ def main():
                 peakMemPercent=max(100*x['mem']/env[d.name]['images'][k]['ram'] for h in host for k,x in h['nodes'].items()),
                 maxPending=max(x.get('pending',0) for h in host for x in h['nodes'].values()),
                 alarms=sum(bool(h['alarms']) for h in host)))
+        if (d/'distribution.json').exists():
+            env[d.name]['finalDistribution']=read(d/'distribution.json')
         if (d/'events.json').exists():split.extend(fault(d,events,attemptlog))
         if (d/'G2.json').exists():
             for m in 'GRP':
@@ -94,6 +96,8 @@ def main():
                 assert batch['pins']==4 and all(x['rows']==27*x['data'] for x in calls)
                 if batch['case'] in ('warm','restored'):assert all(x['misses']==0 for x in calls)
                 if batch['case'] in ('bypass','distributed','cold'):assert all(x['data']==1 for x in calls)
+                for x in calls:
+                    cacheRequests.append(dict(run=d.name,case=batch['case'],trial=batch['trial'],**x))
                 for node in sorted(set(x['node'] for x in calls)):
                     group=[x for x in calls if x['node']==node]
                     total=lambda k:sum(x[k] for x in group)
@@ -112,8 +116,9 @@ def main():
             table('routes',read(d/'routesChecked.json'))
             verify.extend(read(d/'checked.json'))
         if (d/'end.json').exists():
-            table('orders',[dict(run=d.name,mode=x['mode'],order=x['order'],raw=[p['id'] for p in x['raw']],shown=[p['id'] for p in x['pins']]) for x in lines(d/'orders.jsonl')])
+            orders.extend([dict(run=d.name,mode=x['mode'],order=x['order'],raw=[p['id'] for p in x['raw']],shown=[p['id'] for p in x['pins']]) for x in lines(d/'orders.jsonl')])
             verify.extend([[d.name,next(iter(x)),1] for x in lines(d/'races.jsonl')])
+    table('orders',orders);table('cache-requests',cacheRequests)
     table('health',health);table('checks',[dict(run=r,case=k,count=n) for r,k,n in verify])
     table('windows',sorted(windows,key=lambda r:r['start']))
     table('cache',cache);table('browser',browser);table('split',split)

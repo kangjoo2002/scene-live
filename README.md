@@ -1,5 +1,7 @@
 # SCENE LIVE
 
+[V4 장애 복구와 처리 범위](docs/v4-verification.md) · [재현 및 종료](bench/v4/README.md) · [실측표](results/summary/v4)
+
 [V3 한 화면의 버전 일관성](docs/v3-consistency.md) · [실험 재현](bench/v3/README.md) · [조회·게시 순서별 결과](results/summary/v3/orders.json)
 
 [V2 공간 조회와 공연장 이전 실측](docs/v2-spatial.md) · [V2 재현](bench/v2/README.md) · [여섯 순서 원자료 요약](results/summary/v2/orders.json)

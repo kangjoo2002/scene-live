@@ -1,0 +1,719 @@
+{
+  "20261223T115053Z-ui-129a29": {
+    "images": {
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:304985bf06ffe119f26cc2581270b214055d176fd7c481b936be9ca46abbd6ac",
+        "boot": "2026-12-23T11:50:15.244956119Z"
+      },
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:304985bf06ffe119f26cc2581270b214055d176fd7c481b936be9ca46abbd6ac",
+        "boot": "2026-12-23T11:50:15.373965974Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:304985bf06ffe119f26cc2581270b214055d176fd7c481b936be9ca46abbd6ac",
+        "boot": "2026-12-23T11:50:15.48894914Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:50:12.632914227Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|0|20832256\nstops|50013|0|5988352",
+    "jar": "54e06718f5be803c64a7410aa616aeaef6653add3951c6ed85a6d9d84f8d4dc9",
+    "commit": "4baf05777d41ab4ac7308672bc36a13c61776855",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261223T115205Z-ui-ce21bb": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.53646743Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|0|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "3cb75380ba1b6ae1efd5343c577a57398ece87a1",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261223T115217Z-prepare-f9d9ec": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.53646743Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|0|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "3cb75380ba1b6ae1efd5343c577a57398ece87a1",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261223T115255Z-outage-ee350d": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.53646743Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|0|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "f6ed6c0d6121b6c53ac1a1f889dc6176c27c7397",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T113221Z-outage-b79e63": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:53:24.291146197Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|0|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "359306032bc694f3fc1d591e67a412d3f6681b46",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T113345Z-split-ef04e3": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:32:51.670556538Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|0|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "359306032bc694f3fc1d591e67a412d3f6681b46",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T113532Z-perf-edbc8b": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:34:14.242084867Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|4|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "5f905ad85408eb142dbd304daa66e212c6aeef6c",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114452Z-diagnostic-0d05ac": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:34:14.242084867Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|4|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "89a945a40716c217d8fb70ac8cf01fdebae17652",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114547Z-oracle-87eec1": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:34:14.242084867Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|4|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "89a945a40716c217d8fb70ac8cf01fdebae17652",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114558Z-cache-f76ebb": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:34:14.242084867Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|5|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "89a945a40716c217d8fb70ac8cf01fdebae17652",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114614Z-consistency-4a6bcc": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:34:14.242084867Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|0|172032\nplaces|50010|0|12419072\nslots|100006|5|20832256\nstops|50013|0|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "89a945a40716c217d8fb70ac8cf01fdebae17652",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114641Z-browser-1a9f46": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:34:14.242084867Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|7|172032\nplaces|50010|3|12419072\nslots|100006|52|20832256\nstops|50013|2|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "89a945a40716c217d8fb70ac8cf01fdebae17652",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114726Z-ui-d4efc8": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.3139892Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-23T11:51:40.42661432Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:0ffb4da2e570232aaeded0777847e4db2ce92e3771bf458da8bc23e530b69038",
+        "boot": "2026-12-24T11:34:14.242084867Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|7|172032\nplaces|50010|3|12419072\nslots|100006|63|20832256\nstops|50013|2|5988352",
+    "jar": "abc3e4cd33be02689b4fb06d037ea3124f74cb2f6a23cf27190f00c9482afcf1",
+    "commit": "273a7b0a8b690188d0785c38baeef83500265ab4",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114824Z-cache-b3217e": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.438599317Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.558807946Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.693810633Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|7|172032\nplaces|50010|3|12419072\nslots|100006|63|20832256\nstops|50013|2|5988352",
+    "jar": "16d341516e886b64d2317e3de094408686cac29beffa055f6f0b6338f0eead61",
+    "commit": "f4c862fe8e79f858fd5ec7e997f8004f6ab78177",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114843Z-consistency-a06d54": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.438599317Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.558807946Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.693810633Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|7|172032\nplaces|50010|3|12419072\nslots|100006|63|20832256\nstops|50013|2|5988352",
+    "jar": "16d341516e886b64d2317e3de094408686cac29beffa055f6f0b6338f0eead61",
+    "commit": "f4c862fe8e79f858fd5ec7e997f8004f6ab78177",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114910Z-cache-9bb757": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.438599317Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.558807946Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.693810633Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|14|172032\nplaces|50010|6|12419072\nslots|100006|117|20840448\nstops|50013|4|5988352",
+    "jar": "16d341516e886b64d2317e3de094408686cac29beffa055f6f0b6338f0eead61",
+    "commit": "f4c862fe8e79f858fd5ec7e997f8004f6ab78177",
+    "timezone": "UTC",
+    "seed": 731
+  },
+  "20261224T114921Z-final-0c944e": {
+    "images": {
+      "node1": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.438599317Z"
+      },
+      "node3": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.558807946Z"
+      },
+      "node2": {
+        "cpu": "50000 100000",
+        "ram": 536870912,
+        "image": "sha256:d7669e2053b712e0849675d4ee9290e3bbb9f86076b0e2ace1d0b9e05ed762e1",
+        "boot": "2026-12-24T11:47:58.693810633Z"
+      },
+      "db": {
+        "cpu": "200000 100000",
+        "ram": 2147483648,
+        "image": "sha256:6d0ea57569e11cd2f360281dea3b47149d8fa22d58e791f6576292ab8cea06d9",
+        "boot": "2026-12-23T11:51:31.304380851Z"
+      },
+      "proxy": {
+        "cpu": "50000 100000",
+        "ram": 134217728,
+        "image": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+        "boot": "2026-12-23T11:50:39.730789158Z"
+      }
+    },
+    "arch": "aarch64",
+    "versions": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit|POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"170\" GEOS=\"3.11.1-CAPI-1.17.1\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.1.1) LIBXML=\"2.9.14\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.4.1\" WAGYU=\"0.5.0 (Internal)\"|t",
+    "db": "events|1006|14|172032\nplaces|50010|6|12419072\nslots|100006|117|20840448\nstops|50013|4|5988352",
+    "jar": "16d341516e886b64d2317e3de094408686cac29beffa055f6f0b6338f0eead61",
+    "commit": "f4c862fe8e79f858fd5ec7e997f8004f6ab78177",
+    "timezone": "UTC",
+    "seed": 731,
+    "finalDistribution": [
+      "node1",
+      "node3",
+      "node2",
+      "node1",
+      "node3",
+      "node2",
+      "node1",
+      "node3",
+      "node2",
+      "node1",
+      "node3",
+      "node2",
+      "node1",
+      "node3",
+      "node2",
+      "node1",
+      "node3",
+      "node2"
+    ]
+  }
+}
