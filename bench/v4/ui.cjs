@@ -23,6 +23,21 @@ const base='http://127.0.0.1:28084',dir=process.env.RUN_DIR;
   if(mode!=='first'){
     await page.locator('.pin[aria-label="축제"]').waitFor();
     await shot('ok');
+    if(mode==='default')await page.evaluate(async()=>{
+      const network=window.fetch;
+      const target=applied;
+      for(const lateFailure of [false,true]){
+        let release;
+        window.fetch=()=>new Promise(done=>release=done);
+        const old=viewport({...target,at:'2026-12-13T02:00:00+09:00'});
+        window.fetch=network;
+        await viewport(target);
+        const winner=applied;
+        release(new Response(lateFailure?'':JSON.stringify({pins:[]}),{status:lateFailure?503:200}));
+        await old;
+        if(!winner||applied!==winner||markers.length!==1||!$('publication').hidden)throw Error('stale response');
+      }
+    });
     fail=true;await page.evaluate(()=>refresh());
   }
   await page.waitForFunction(()=>document.body.innerText.includes('실패'));
