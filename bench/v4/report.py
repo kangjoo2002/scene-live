@@ -48,6 +48,8 @@ def fault(d,events,attemptlog):
       node2=times['node2']-zero,rejoin=times['node2']-e['started'],distributed=max(times.values())-zero,
       recovery=recovered-zero if recovered else None,requests=len(rows),first=count('first'),retry=count('retry'),
       failed=count('failed'),wrong=count('wrong'),cancelled=count('cancelled'),missing=sum(not x['proxy'] for x in data),
+      maxInterval=max(b['start']-a['start'] for a,b in zip(rows,rows[1:])),
+      final20=[sum(x.get('node')==n for x in rows[-20:]) for n in ('node1','node2','node3')],
       upstream=sum(x['attempts'] for x in data),mapSql=e['sqlEnd']-e['sqlStart']))
     split=[]
     for mode in 'RP':
@@ -67,9 +69,17 @@ def percentile(values,p=.95):return sorted(values)[math.ceil(len(values)*p)-1]
 def main():
     out.mkdir(parents=True,exist_ok=True)
     events=[];attemptlog=[];split=[];windows=[];cache=[];browser=[];env={};verify=[]
+    health=[]
     for d in sorted(raw.iterdir()):
         if not (d/'state.json').exists():continue
         env[d.name]=dict(read(d/'state.json'),**read(d/'source.json'))
+        host=lines(d/'host.jsonl')
+        if host:
+            health.append(dict(run=d.name,samples=len(host),availableMinKiB=min(h['availableKiB'] for h in host),
+                maxGap=max([b['arrived']-a['arrived'] for a,b in zip(host,host[1:])] or [0]),
+                peakMemPercent=max(100*x['mem']/env[d.name]['images'][k]['ram'] for h in host for k,x in h['nodes'].items()),
+                maxPending=max(x.get('pending',0) for h in host for x in h['nodes'].values()),
+                alarms=sum(bool(h['alarms']) for h in host)))
         if (d/'events.json').exists():split.extend(fault(d,events,attemptlog))
         if (d/'G2.json').exists():
             for m in 'GRP':
@@ -86,14 +96,18 @@ def main():
                     cache.append(dict(run=d.name,**batch,node=node,generation=len(group),fetch=total('data'),
                         misses=total('misses'),rows=total('rows'),queryMs=total('queryMs'),waitMs=total('waitMs'),
                         p95=percentile([x['ms'] for x in group])))
-        for f in d.glob('*/result.json'):windows.append(dict(run=d.name,**read(f)))
+        for f in d.glob('*/result.json'):
+            window=read(f)
+            source=f.parent/('log' if window['inside'] else 'samples')
+            usage=[json.loads(l)['cpu'] for l in source.read_text().splitlines() if l.startswith('{"cpu"')]
+            windows.append(dict(run=d.name,**window,medianGenerator=statistics.median(usage)))
         if (d/'checked.json').exists():
             table('routes',read(d/'routesChecked.json'))
             verify.extend(read(d/'checked.json'))
         if (d/'end.json').exists():
             table('orders',[dict(run=d.name,mode=x['mode'],order=x['order'],raw=[p['id'] for p in x['raw']],shown=[p['id'] for p in x['pins']]) for x in lines(d/'orders.jsonl')])
             verify.extend([[d.name,next(iter(x)),1] for x in lines(d/'races.jsonl')])
-    table('checks',[dict(run=r,case=k,count=n) for r,k,n in verify])
+    table('health',health);table('checks',[dict(run=r,case=k,count=n) for r,k,n in verify])
     table('windows',sorted(windows,key=lambda r:r['start']))
     table('cache',cache);table('browser',browser);table('split',split)
     table('events',events);table('attempts',attemptlog)
