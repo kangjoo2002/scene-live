@@ -4,7 +4,9 @@
 
 Java 21 · Spring Boot · PostgreSQL / PostGIS · MapLibre GL JS
 
-[기술 사례](docs/portfolio/case.md) · [72초 데모](docs/portfolio/demo.mp4) · [포트폴리오 PDF](docs/portfolio/scene-live.pdf)
+[기술 사례](docs/portfolio/case.md) · [전체 데모](#전체-데모) · [포트폴리오 PDF](docs/portfolio/scene-live.pdf)
+
+![두 타일의 공연 중복과 누락을 재현하고 버전 검사로 복구하는 12초 미리보기](docs/portfolio/preview.gif)
 
 ## 공간 데이터 정합성
 
@@ -45,6 +47,10 @@ docker compose up -d --build --wait
 
 종료하려면 `docker compose down`을 실행하세요.
 
-<img src="docs/hongdae.png" width="680" alt="공연 지도와 장소 목록">
+## 전체 데모
+
+[원본 영상 · MP4, 72초](docs/portfolio/demo.mp4) · [공연 지도 화면](docs/hongdae.png)
+
+![공연 지도와 타일 조회 실험, 버전별 복구 결과 및 응답 시간 비교](docs/portfolio/demo.gif)
 
 [지도 © OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
