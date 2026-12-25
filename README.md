@@ -1,5 +1,17 @@
 # SCENE LIVE
 
+공연장이 바뀌는 순간에도 관객이 같은 공연을 지도에서 정확히 한 곳에만 볼 수 있도록 조회 결과를 검증한다.
+
+[4쪽 포트폴리오](docs/portfolio/scene-live.pdf) · [72초 데모](docs/portfolio/demo.mp4) · [기술 사례와 근거](docs/portfolio/case.md) · [재현 방법](bench/v3/README.md)
+
+[독립 타일 조회](results/summary/v2/orders.json)에서 한 공연이 두 곳에 나오거나 사라졌다. [버전 불일치 시 한 번 다시 읽자](results/summary/v3/orders.json) 같은 두 순서 모두 클럽 FF 한 곳만 표시됐다. 기본 지도는 영역 전체를 한 번에 조회한다.
+
+[OCI 합성 부하 시험](docs/v4-verification.md)에서 목표 75화면/초를 180초 유지했다. 정답 13,501건, 화면 p95 21ms였다. 발생기 CPU 안전선에서 증량을 중단해 서버 최대 처리량은 미확정이다.
+
+<img src="docs/hongdae.png" width="560" alt="홍대 공연장 여섯 곳을 연결한 실제 지도와 목록">
+
+## 단계별 검증 기록
+
 [V4 장애 복구와 처리 범위](docs/v4-verification.md) · [재현 및 종료](bench/v4/README.md) · [실측표](results/summary/v4)
 
 [V3 한 화면의 버전 일관성](docs/v3-consistency.md) · [실험 재현](bench/v3/README.md) · [조회·게시 순서별 결과](results/summary/v3/orders.json)
