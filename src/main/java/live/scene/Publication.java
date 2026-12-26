@@ -48,6 +48,10 @@ class Publication {
     Receipt publish(@RequestParam("operationId") UUID operation, @RequestParam("expected") long expected,
                     @RequestParam("action") String action,
                     @RequestParam(value="fail",defaultValue="false") boolean fail) throws Exception {
+        if (action.startsWith("notice:")) {
+            try { UUID.fromString(action.substring(7)); }
+            catch (IllegalArgumentException invalid) { throw new ResponseStatusException(HttpStatus.BAD_REQUEST); }
+        }
         if (db.update("INSERT INTO operations VALUES (?,?,?,NULL) ON CONFLICT DO NOTHING",operation,expected,action)==0) {
             var old=db.queryForMap("SELECT * FROM operations WHERE operation_id=?",operation);
             if (!action.equals(old.get("action")) || !Long.valueOf(expected).equals(old.get("expected"))) throw conflict();
@@ -55,10 +59,10 @@ class Publication {
         }
         // Serialize with the source triggers, including unrelated edits, through materialization.
         db.queryForObject("SELECT revision FROM spatial_generation FOR UPDATE",Long.class);
-        int changed=switch (action) {
+        int changed=action.startsWith("notice:") ? applyNotice(UUID.fromString(action.substring(7))) : switch (action) {
             case "init" -> 0;
-            case "prism","ff" -> db.update("UPDATE slots SET place_id=? WHERE slot_id='transfer-slot'",action);
-            case "west","east" -> db.update("UPDATE slots SET place_id=? WHERE slot_id='path-slot'",action);
+            case "prism","ff" -> moveFixture("transfer-slot", action);
+            case "west","east" -> moveFixture("path-slot", action);
             case "titles" -> db.update("UPDATE events SET title=title||'!' WHERE event_id IN ('pair-a','pair-b')");
             case "far" -> db.update("UPDATE places SET label=label||'!' WHERE place_id='outside'");
             case "zero" -> db.update("UPDATE slots SET kind='LIVE' WHERE false");
@@ -101,5 +105,34 @@ class Publication {
         db.update("DELETE FROM published WHERE id IN (SELECT id FROM published ORDER BY id DESC OFFSET 3)");
         db.update("DELETE FROM tile_body WHERE NOT EXISTS (SELECT FROM manifest WHERE body=tile_body.id)");
         return new Receipt(version,false,changed,created,refs.size()-created,System.nanoTime()-cleanup);
+    }
+
+    private int moveFixture(String slot, String place) {
+        return db.update("""
+                UPDATE slots SET place_id=? WHERE slot_id=?
+                AND NOT EXISTS (SELECT 1 FROM applied_notice WHERE slot_id=slots.slot_id)
+                """,place,slot);
+    }
+
+    // Called under the same generation lock and transaction as the snapshot switch.
+    private int applyNotice(UUID id) {
+        return db.update("""
+                WITH accepted AS (
+                    INSERT INTO applied_notice(slot_id,notice_id)
+                    SELECT slot_id,id FROM venue_notices WHERE id=?
+                    ON CONFLICT(slot_id) DO UPDATE SET notice_id=excluded.notice_id
+                    WHERE EXISTS (
+                        SELECT FROM venue_notices prev, venue_notices next
+                        WHERE prev.id=applied_notice.notice_id AND next.id=excluded.notice_id
+                          AND next.issued_at>prev.issued_at
+                          AND (prev.source='feed' OR next.source='official')
+                    )
+                    RETURNING slot_id,notice_id
+                )
+                UPDATE slots s SET place_id=n.place_id,source_url=n.evidence
+                FROM accepted a JOIN venue_notices n ON n.id=a.notice_id
+                JOIN stops t ON t.place_id=n.place_id
+                WHERE s.slot_id=a.slot_id AND s.event_id=t.event_id
+                """,id);
     }
 }

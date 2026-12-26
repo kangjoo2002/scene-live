@@ -1,0 +1,24 @@
+services:
+  db:
+    image: scene-native-db:17.12-3.6.4
+    environment:
+      POSTGRES_USER: scene
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-h","localhost","-U","scene"]
+      interval: 2s
+      retries: 30
+  app:
+    build: ../..
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      SPRING_PROFILES_ACTIVE: spatial,consistency
+    ports: ["127.0.0.1::8080"]
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://localhost:8080/actuator/health"]
+      interval: 3s
+      retries: 30

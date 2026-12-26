@@ -82,4 +82,46 @@ class ConsistencyTest {
         assertThrows(ResponseStatusException.class,()->publication.publish(UUID.randomUUID(),start,"prism",false));
         assertEquals(winner,head());
     }
+
+    private String notice(String place, String source, int hour) {
+        UUID id=UUID.randomUUID();
+        jdbc.update("""
+            INSERT INTO venue_notices VALUES (?, 'transfer-slot', ?, ?,
+              timestamptz '2031-01-01 00:00+09' + ? * interval '1 hour', ?)
+            """,id,place,source,hour,"https://example.org/"+id);
+        return "notice:"+id;
+    }
+
+    @Test
+    void rainRelocationSurvivesReimport() throws Exception {
+        long start=publication.publish(UUID.randomUUID(),head(),"prism",false).version();
+        try {
+            String feed=notice("prism","feed",7);
+            String rain=notice("ff","official",8);
+            long initial=publication.publish(UUID.randomUUID(),start,feed,false).version();
+            UUID op=UUID.randomUUID();
+            assertThrows(ResponseStatusException.class,()->publication.publish(op,initial,rain,true));
+            assertEquals(initial,head());
+            assertEquals("prism",piece("a",0).pins().getFirst().id());
+            long corrected=publication.publish(op,initial,rain,false).version();
+            assertTrue(publication.publish(op,initial,rain,false).replay());
+            assertTrue(piece("a",0).pins().isEmpty());
+            assertEquals("ff",piece("b",0).pins().getFirst().id());
+            assertEquals("prism",jdbc.queryForObject("SELECT place_id FROM slots WHERE slot_id='title-a'",String.class));
+            for (String stale : new String[]{feed,notice("prism","feed",10),notice("prism","official",7),
+                    notice("prism","official",8),notice("outside","official",9),"prism"}) {
+                var error=assertThrows(ResponseStatusException.class,
+                    ()->publication.publish(UUID.randomUUID(),corrected,stale,false));
+                assertEquals(409,error.getStatusCode().value());
+                assertEquals(corrected,head());
+                assertEquals("ff",piece("b",0).pins().getFirst().id());
+            }
+            publication.publish(UUID.randomUUID(),corrected,notice("prism","official",9),false);
+            assertEquals("prism",piece("a",0).pins().getFirst().id());
+        } finally {
+            jdbc.update("DELETE FROM applied_notice WHERE slot_id='transfer-slot'");
+            jdbc.update("DELETE FROM venue_notices WHERE slot_id='transfer-slot'");
+            jdbc.update("UPDATE slots SET source_url='about:blank' WHERE slot_id='transfer-slot'");
+        }
+    }
 }
