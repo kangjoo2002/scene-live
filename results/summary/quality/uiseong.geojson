@@ -1,0 +1,107 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.7024955,
+          36.35527766
+        ]
+      },
+      "properties": {
+        "marker-color": "#00775f",
+        "행사 수": 12,
+        "의성군 경계": "경계 내",
+        "이력 경고": false,
+        "사각형 안": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.7024955,
+          37.35527766
+        ]
+      },
+      "properties": {
+        "marker-color": "#c6402d",
+        "행사 수": 1,
+        "의성군 경계": "경계 밖",
+        "이력 경고": true,
+        "사각형 안": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.7024955,
+          38.35527766
+        ]
+      },
+      "properties": {
+        "marker-color": "#c6402d",
+        "행사 수": 1,
+        "의성군 경계": "경계 밖",
+        "이력 경고": true,
+        "사각형 안": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.7024955,
+          39.35527766
+        ]
+      },
+      "properties": {
+        "marker-color": "#c6402d",
+        "행사 수": 2,
+        "의성군 경계": "경계 밖",
+        "이력 경고": true,
+        "사각형 안": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.7024955,
+          40.35527766
+        ]
+      },
+      "properties": {
+        "marker-color": "#c6402d",
+        "행사 수": 1,
+        "의성군 경계": "경계 밖",
+        "이력 경고": true,
+        "사각형 안": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.7024955,
+          41.35527766
+        ]
+      },
+      "properties": {
+        "marker-color": "#c6402d",
+        "행사 수": 1,
+        "의성군 경계": "경계 밖",
+        "이력 경고": true,
+        "사각형 안": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+synthetic: districts, rejected inside, rejected shift, box rejected shift 251|0|251|8
+events, missing, unmatched, outside, history alerts, review union, eligible
+10774|558|1531|63|6|63|8622
+unique checks 512
+method, flagged rows, median SQL ms, runs
+box 7 0.744 [0.736, 0.759, 0.717, 0.716, 0.755, 0.744, 0.752]
+district 63 3.151 [3.135, 3.151, 3.099, 3.284, 3.079, 3.151, 3.237]
+distinct 63 5.033 [5.239, 5.033, 4.959, 5.343, 5.055, 4.998, 4.909]
+Uiseong: lon,lat,rows,box,district,history
+128.7024955|36.35527766|12|t|t|f
+129.7024955|37.35527766|1|t|f|t
+130.7024955|38.35527766|1|t|f|t
+131.7024955|39.35527766|2|f|f|t
+132.7024955|40.35527766|1|f|f|t
+133.7024955|41.35527766|1|f|f|t
+events.csv 366e1bbd5e0c83ac1164d00027674c5a067fea8ac92542df5225ea2db2516ecd
+areas.json 7de9d71c6457163a605b5ee40e954c9f96c33a7aa398bf474d9153671f7d2a23
