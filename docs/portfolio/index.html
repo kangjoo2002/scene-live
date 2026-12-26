@@ -11,6 +11,7 @@ section:nth-of-type(-n+2) h3{margin-top:16px}
 section:nth-of-type(-n+2) article{margin:14px 0}
 section:nth-of-type(-n+2) table{margin-top:13px}
 section:nth-of-type(2) h2{margin-top:30px}
+section:nth-of-type(2) article{display:grid;grid-template-columns:1fr 1fr;font-size:16px}
 </style>
 <section>
 <header>SCENE LIVE <span>SPATIAL DATA　 /　 01</span></header>
@@ -19,76 +20,76 @@ section:nth-of-type(2) h2{margin-top:30px}
 <small>Java 21　/　Spring Boot　/　PostgreSQL · PostGIS　/　Python　/　MapLibre GL JS</small>
 <article style="align-items:center;gap:24px"><div style="flex:1.03"><img src="../uiseong.png" alt="의성군 경계와 공연 좌표"></div><div>
 <h3 style="margin-top:0">같은 주소, 최대 704km 차이</h3>
-<p>전국 공연행사 10,774행을 검수하다가 의성문화회관의 주소는 같은데 위도와 경도가 1도씩 커지는 기록을 발견했다.</p>
-<p>18행 중 6행이 의성군을 벗어났다. 국내를 감싸는 사각형으로만 검사하면 이 중 2행을 놓친다.</p>
+<p>전국 공연행사 10,774행을 검수하다가 의성문화회관의 주소는 같은데 위도와 경도가 1도씩 커지는 기록을 발견했습니다.</p>
+<p>18행 중 6행이 의성군을 벗어났습니다. 국내를 감싸는 사각형으로만 검사하면 이 중 2행을 놓칩니다.</p>
 </div></article>
-<h3>어떤 좌표를 검수 대상으로 남길까?</h3>
-<p>도로명주소에서 찾은 시군구 경계와 공연 좌표를 PostGIS의 ST_Covers로 비교했다. 좌표가 없는 558행과 경계를 찾지 못한 1,531행은 따로 분류했다.</p>
+<h3>어떤 좌표를 검수 대상으로 남길까요?</h3>
+<p>도로명주소에서 찾은 시군구 경계와 공연 좌표를 PostGIS의 ST_Covers로 비교했습니다. 좌표가 없는 558행과 경계를 찾지 못한 1,531행은 따로 분류했습니다.</p>
 <table><tr><th>전국 데이터 검사 방식</th><th>경계 밖</th><th>SQL 실행 시간 중앙값</th></tr>
 <tr><td>경도·위도 범위 검사</td><td>7행</td><td>0.718 ms</td></tr>
 <tr><td>시군구 경계 검사</td><td>63행</td><td>3.170 ms</td></tr>
 <tr><td>좌표 중복 제거 후 시군구 검사</td><td>63행</td><td>4.967 ms</td></tr></table>
-<small>로컬 7회 측정 · 2013년 시군구 간략 경계를 사용해 행정구역 개편에 따른 오차가 있을 수 있다.</small>
-<p>중복을 제거하면 공간 비교가 8,685건에서 512건으로 줄지만 결과를 다시 합치는 비용까지 포함하면 더 느렸다. 행별 검사를 유지하고 경계 밖 좌표는 검수 목록에 남겼다.</p>
+<small>로컬 7회 측정 · 2013년 시군구 간략 경계를 사용해 행정구역 개편에 따른 오차가 있을 수 있습니다.</small>
+<p>중복을 제거하면 공간 비교가 8,685건에서 512건으로 줄지만 결과를 다시 합치는 비용까지 포함하면 더 느렸습니다. 행별 검사를 유지하고 경계 밖 좌표는 검수 목록에 남겼습니다.</p>
 <footer><a href="https://github.com/kangjoo2002/scene-live">github.com/kangjoo2002/scene-live</a><span><a href="https://github.com/kangjoo2002/scene-live/blob/main/docs/venue-quality.md">검수 방법과 원자료 ↗</a></span></footer>
 </section>
 <section>
 <header>SCENE LIVE <span>VENUE IDENTITY　 /　 02</span></header>
-<h2>좌표가 같으면 같은 공연장일까?</h2>
-<p>공공데이터에서 주소와 좌표가 모두 일치한 두 사례를 골랐다. 행사 공지와 시설 배치도를 대조해 공연장과 건물에 각각 ID를 부여했다.</p>
-<article><div><img src="ungbu.png" alt="두 공연장 선택"><b>안동 · 한 핀에서 두 홀 선택</b>웅부홀과 백조홀은 한 건물 안에 있다. 두 공연장의 ID를 유지해 각각 선택할 수 있게 했다.</div>
-<div><img src="seongnam.png" alt="공연장 좌표 보류"><b>성남 · 두 회차의 위치 안내 보류</b>운동장과 탄천 공연에 같은 주소가 기록돼 있었다. 공지로 확인한 장소명만 표시했다.</div></article>
+<h2>좌표가 같으면 같은 공연장일까요?</h2>
+<p>공공데이터에서 주소와 좌표가 모두 일치한 두 사례를 골랐습니다. 행사 공지와 시설 배치도를 대조해 공연장과 건물에 각각 ID를 부여했습니다.</p>
+<article><div><img src="ungbu.png" alt="두 공연장 선택"><b>안동 · 한 핀에서 두 홀 선택</b>웅부홀과 백조홀은 한 건물 안에 있습니다. 두 공연장의 ID를 유지해 각각 선택할 수 있게 했습니다.</div>
+<div><img src="seongnam.png" alt="공연장 좌표 보류"><b>성남 · 두 회차의 위치 안내 보류</b>운동장과 탄천 공연에 같은 주소가 기록돼 있었습니다. 공지로 확인한 장소명만 표시했습니다.</div></article>
 <small>지도 © OpenStreetMap contributors　/　검수한 실제 공연 네 건의 앱 화면</small>
-<h3>대공연장과 소공연장은 한 글자 차이다</h3>
-<p>전국 자료에서 이름·주소·좌표 조합 1,058개를 추렸다. 주소가 같거나 100m 이내인 1,851쌍 중 같은 장소 12쌍과 다른 장소 12쌍을 직접 분류했다.</p>
+<h3>대공연장과 소공연장은 한 글자 차이입니다</h3>
+<p>전국 자료에서 이름·주소·좌표 조합 1,058개를 추렸습니다. 주소가 같거나 100m 이내인 1,851쌍 중 같은 장소 12쌍과 다른 장소 12쌍을 직접 분류했습니다.</p>
 <table><tr><th>같은 장소로 간주한 조건</th><th>잘못 합침</th><th>연결을 놓침</th></tr>
 <tr><td>좌표 일치</td><td>12쌍</td><td>0쌍</td></tr>
 <tr><td>100m 이내 · 이름 유사도 85% 이상</td><td>4쌍</td><td>2쌍</td></tr>
 <tr><td>100m 이내 · 정규화한 주소와 이름 일치</td><td>0쌍</td><td>2쌍</td></tr></table>
-<p>마지막 방식도 건물명이 생략된 약칭 두 쌍을 놓쳤다. 자동 판별은 후보 추출에만 사용한다. 표본은 혼동하기 쉬운 사례를 골랐으므로 전국 정확도를 추정할 수 없다.</p>
+<p>마지막 방식도 건물명이 생략된 약칭 두 쌍을 놓쳤습니다. 자동 판별은 후보 추출에만 사용합니다. 표본은 혼동하기 쉬운 사례를 골랐으므로 전국 정확도를 추정할 수 없습니다.</p>
 <footer>SCENE LIVE　/　24 pairs<span><a href="https://github.com/kangjoo2002/scene-live/blob/main/docs/venue-identity.md">장소별 판정 근거 ↗</a></span></footer>
 </section>
 <section>
 <header>SCENE LIVE <span>CONSISTENCY　 /　 03</span></header>
-<h2>두 응답이 모두 성공해도<br>공연은 사라질 수 있다</h2>
-<p>우천으로 공연 장소가 바뀌면 기존 핀을 지우고 새 핀을 표시해야 한다. 합성 공연 한 건으로 이 상황을 재현했다. JVM 두 대가 타일 A와 B를 각각 읽고 세 번째가 장소를 바꾼다.</p>
+<h2>두 응답이 모두 성공해도<br>공연은 사라질 수 있습니다</h2>
+<p>우천으로 공연 장소가 바뀌면 기존 핀을 지우고 새 핀을 표시해야 합니다. 합성 공연 한 건으로 이 상황을 재현했습니다. JVM 두 대가 타일 A와 B를 각각 읽고 세 번째가 장소를 바꿉니다.</p>
 <article><div><img src="double.png"><b>중복 · 두 장소</b><small>A → 이전 → B</small></div><div><img src="empty.png"><b>누락 · 빈 지도</b><small>B → 이전 → A</small></div><div><img src="fixed.png"><b>복구 · 클럽 FF</b><small>버전 불일치 → 전체 조회</small></div></article>
 <table><tr><th>읽기 순서</th><th>A에서 본 장소</th><th>B에서 본 장소</th><th>단순 병합</th></tr>
 <tr><td>A → 이전 → B</td><td>프리즘홀</td><td>클럽 FF</td><td>2건</td></tr>
 <tr><td>B → 이전 → A</td><td>없음</td><td>없음</td><td>0건</td></tr></table>
-<h3>왜 중복 제거로는 부족한가</h3>
-<p>두 장소 중 어느 쪽이 최신인지 ID만으로는 알 수 없다. 양쪽이 비었다면 합칠 데이터도 없다. 따라서 조각을 합치기 전에 두 응답의 버전과 요청 조건, 담당 영역을 검사했다.</p>
-<aside>별도 시험에서는 공식 정정 후 옛 목록이 재수집되는 상황을 재현했다. 공지의 출처와 발행 시각을 확인해 이전 장소로 되돌리는 요청을 거절했다. 같은 장소의 다른 공연은 그대로 유지했다.</aside>
+<h3>왜 중복 제거로는 부족할까요?</h3>
+<p>두 장소 중 어느 쪽이 최신인지 ID만으로는 알 수 없습니다. 양쪽이 비었다면 합칠 데이터도 없습니다. 따라서 조각을 합치기 전에 두 응답의 버전과 요청 조건, 담당 영역을 검사했습니다.</p>
+<aside>별도 시험에서는 공식 정정 후 옛 목록이 재수집되는 상황을 재현했습니다. 공지의 출처와 발행 시각을 확인해 이전 장소로 되돌리는 요청을 거절했습니다. 같은 장소의 다른 공연은 그대로 유지했습니다.</aside>
 <footer>V2 89ecce5 · V3 edc993d<span>results/summary/v2/orders.json　/　v3/orders.json</span></footer>
 </section>
 <section>
 <header>SCENE LIVE <span>TRADE-OFFS　 /　 04</span></header>
-<h2>복구 비용과 최신성을 따로 비교했다</h2>
-<p>먼저 지도 영역 전체를 한 번에 조회하고 응답을 압축했다. 그다음 분할 조회가 필요할 때 선택할 수 있는 두 방식을 같은 게시 작업과 이동 경로에서 비교했다.</p>
+<h2>복구 비용과 최신성을 따로 비교했습니다</h2>
+<p>먼저 지도 영역 전체를 한 번에 조회하고 응답을 압축했습니다. 그다음 분할 조회가 필요할 때 선택할 수 있는 두 방식을 같은 게시 작업과 이동 경로에서 비교했습니다.</p>
 <h3>공연장 수정 중 화면을 완성하는 시간</h3>
 <small>목표 10화면/초 · 방식별 30초 × 3회 · 회차별 p95의 중앙값 · 짧을수록 빠름</small>
 <table><tr><th>방법</th><th style="width:43%">화면 지연</th><th>완료 화면</th><th>오답</th></tr>
 <tr><td>전체 조회 G</td><td>31 ms<i style="width:62%;background:#00765f"></i></td><td>902</td><td>0</td></tr>
 <tr><td>불일치 복구 R</td><td>50 ms<i></i></td><td>903</td><td>0</td></tr>
 <tr><td>버전 고정 P</td><td>43 ms<i style="width:86%"></i></td><td>902</td><td>0</td></tr></table>
-<h3>R　버전이 다르면 두 조각을 버린다</h3>
-<p>전체 조회를 한 번만 다시 요청했다. 중복과 누락을 재현한 두 순서 모두 클럽 FF 한 건으로 복구됐다. 수정 중 부하 시험에서는 903화면 중 8회 전체 복구가 필요했다.</p>
-<h3>P　첫 응답의 버전으로 나머지 조각을 읽는다</h3>
-<p>불변 스냅샷을 만들고 기대 버전이 맞을 때만 게시했다. 게시 완료 시점과 겹친 20화면 중 15화면은 이전 상태로 완성됐다. 게시 확인 뒤 다음 수정 전에 새로 시작한 조회에서 이전 상태가 나온 사례는 세 방식 모두 없었다.</p>
-<aside><strong>결정</strong>　기본 지도는 한 번에 조회한다. 분할이 필요하면 R을 우선한다. P는 재조회를 줄였지만 버전 생성과 보관이 필요하다. 최소 쓰기 대비 추가 게시 비용은 측정하지 않았다.</aside>
+<h3>R　버전이 다르면 두 조각을 버립니다</h3>
+<p>전체 조회를 한 번만 다시 요청했습니다. 중복과 누락을 재현한 두 순서 모두 클럽 FF 한 건으로 복구됐습니다. 수정 중 부하 시험에서는 903화면 중 8회 전체 복구가 필요했습니다.</p>
+<h3>P　첫 응답의 버전으로 나머지 조각을 읽습니다</h3>
+<p>불변 스냅샷을 만들고 기대 버전이 맞을 때만 게시했습니다. 게시 완료 시점과 겹친 20화면 중 15화면은 이전 상태로 완성됐습니다. 게시 확인 뒤 다음 수정 전에 새로 시작한 조회에서 이전 상태가 나온 사례는 세 방식 모두 없었습니다.</p>
+<aside><strong>결정</strong>　기본 지도는 한 번에 조회합니다. 분할이 필요하면 R을 우선합니다. P는 재조회를 줄였지만 버전 생성과 보관이 필요합니다. 최소 쓰기 대비 추가 게시 비용은 측정하지 않았습니다.</aside>
 <footer>V3 edc993d · 수정 중 구간<span>results/summary/v3/groups.csv　/　orders.json</span></footer>
 </section>
 <section>
 <header>SCENE LIVE <span>VERIFICATION　 /　 05</span></header>
-<h2>앱 하나가 멈춰도 정확한 화면을 받는가</h2>
-<p>춘천 OCI 한 호스트에서 앱 세 개 중 하나를 정상 종료했다. 처음에는 연결 대기 중 클라이언트가 3초 제한에 도달했다. Nginx 연결 대기만 350ms로 줄여 기존 재시도가 다른 앱에 도달할 시간을 확보했다.</p>
+<h2>앱 하나가 멈춰도 화면은 정확할까요?</h2>
+<p>춘천 OCI 한 호스트에서 앱 세 개 중 하나를 정상 종료했습니다. 처음에는 연결 대기 중 클라이언트가 3초 제한에 도달했습니다. Nginx 연결 대기만 350ms로 줄여 기존 재시도가 다른 앱에 도달할 시간을 확보했습니다.</p>
 <table><tr><th>전체 조회 탐침</th><th>요청</th><th>프록시 재시도 성공</th><th>최종 실패</th></tr>
 <tr><td>변경 전</td><td>277</td><td>2</td><td>2</td></tr><tr><td>변경 후</td><td>300</td><td>3</td><td>0</td></tr></table>
-<p>변경 전 중단을 확인한 뒤 마지막 실패 이후 연속 성공 다섯 건의 첫 화면까지 7.019초가 걸렸다. 변경 후에는 탐침에서 중단을 관측하지 못했다. 최초 조회 실패는 빈 일정과 구분하고 같은 조건의 갱신 실패 시 이전 결과와 재시도 버튼을 남겼다.</p>
+<p>변경 전 중단을 확인한 뒤 마지막 실패 이후 연속 성공 다섯 건의 첫 화면까지 7.019초가 걸렸습니다. 변경 후에는 탐침에서 중단을 관측하지 못했습니다. 최초 조회 실패는 빈 일정과 구분하고 같은 조건의 갱신 실패 시 이전 결과와 재시도 버튼을 남겼습니다.</p>
 <h3>합성 슬롯 10만 건에서 3분 유지</h3>
 <article><div><em>13,501</em>정답 화면</div><div><em>21 ms</em>화면 p95</div><div><em>0</em>실패 · 미시작</div></article>
-<p>OCI 내부에서 초당 75화면을 목표로 30초씩 세 번 통과한 뒤 180초간 유지했다. 요청부터 본문 대조와 JSON 해석까지 측정했다. 100화면/초 탐색에서는 한 코어에 고정한 발생기 CPU 중앙값이 87.5%에 도달해 증량을 중단했다.</p>
-<aside><strong>검증의 경계</strong>　서버 최대 처리량과 호스트 전체 장애는 검증하지 않았다. 부하 수치는 합성 데이터 실험이며 실사용자 수나 운영 실적을 의미하지 않는다.</aside>
+<p>OCI 내부에서 초당 75화면을 목표로 30초씩 세 번 통과한 뒤 180초간 유지했습니다. 요청부터 본문 대조와 JSON 해석까지 측정했습니다. 100화면/초 탐색에서는 한 코어에 고정한 발생기 CPU 중앙값이 87.5%에 도달해 증량을 중단했습니다.</p>
+<aside><strong>검증의 경계</strong>　서버 최대 처리량과 호스트 전체 장애는 검증하지 않았습니다. 부하 수치는 합성 데이터 실험이며 실사용자 수나 운영 실적을 의미하지 않습니다.</aside>
 <small>OCI A1 ARM64 · 4 OCPU · 24GB　/　앱별 0.5 CPU · 512MiB · Hikari 4<br><a href="https://github.com/kangjoo2002/scene-live">github.com/kangjoo2002/scene-live</a>　/　재현 경로 bench/v4/README.md</small>
 <footer>V4 92ed0e5 · B75-hold-970f64b<span>results/summary/v4/events.csv　/　windows.csv</span></footer>
 </section></html>
