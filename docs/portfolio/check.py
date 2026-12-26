@@ -54,3 +54,19 @@ for doc in (Path('README.md'),Path('docs/portfolio/case.md'),Path('docs/portfoli
         if target and '://' not in target:
             assert (doc.parent/target).exists(), target
 print('Verified schedules, measurement windows, outage counts and local links.')
+
+quality = Path("results/summary/quality")
+for report in ("results.txt", "recheck.txt"):
+    lines = (quality/report).read_text().splitlines()
+    assert "10774|558|1531|63|6|63|8622" in lines
+    assert "unique checks 512" in lines
+points = json.loads((quality/"uiseong.geojson").read_text())["features"]
+assert len(points)==6
+assert sum(f["properties"]["행사 수"] for f in points)==18
+assert sum(f["properties"]["행사 수"] for f in points if f["properties"]["의성군 경계"]=="경계 밖")==6
+pairs = list(csv.DictReader(Path("results/summary/venues/evaluated.csv").read_text().splitlines()))
+assert len(pairs)==24
+for rule,fp,fn in [("coordinate",12,0),("similarity",4,2),("conservative",0,2)]:
+    assert sum(p[rule]=="1" and p["same"]=="0" for p in pairs)==fp
+    assert sum(p[rule]=="0" and p["same"]=="1" for p in pairs)==fn
+print("Verified district counts and venue classification results.")

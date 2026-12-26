@@ -2,7 +2,7 @@
 
 [전국 공연행사 좌표 검수와 우천 정정 시험](../venue-quality.md)에서 어떤 변경을 받아들일지 다뤘다. 이 글은 변경을 반영하는 동안 여러 서버가 같은 화면에 어떤 위치를 반환하는지 검증한 기록이다.
 
-[4쪽 PDF](scene-live.pdf) · [72초 자막 데모](demo.mp4) · [이력서 3줄](resume.md) · [인쇄용 HTML](index.html)
+[5쪽 PDF](scene-live.pdf) · [60초 자막 데모](demo.mp4) · [이력서 3줄](resume.md) · [인쇄용 HTML](index.html)
 
 ## 1. 가설
 
@@ -46,6 +46,6 @@
 |버전과 최신성|[edc993d](https://github.com/kangjoo2002/scene-live/commit/edc993dfb37fff229acebeff747e65775e45560c)|[V3 재현](../../bench/v3/README.md) · [실행 식별자](../../results/summary/v3/runs.json)|
 |앱 중단과 부하|[92ed0e5](https://github.com/kangjoo2002/scene-live/commit/92ed0e5ebad36e88e8e0a3db9644d8fcf428f136)|[V4 재현](../../bench/v4/README.md) · [실행 식별자](../../results/summary/v4/runs.json)|
 
-데모는 실제 홍대 지도 캡처로 시작한다. 9초부터 54초까지 V3의 순서별 적용 결과를 앱 지도에 재생하고 이후 두 장면에서 비용과 한계를 설명한다. 재생 화면에서는 외부 지도 타일을 차단했다. 실시간 장애 녹화는 포함하지 않았다.
+데모 앞 30초는 의성의 좌표 검사, 안동과 성남의 앱 캡처, 장소 판별 결과를 보여준다. 30~48초는 합성 공연의 중복·누락과 복구를 V3 기록으로 재생한다. 마지막 12초는 V3·V4 측정 결과다. 장애 장면을 실시간으로 녹화한 영상은 아니다.
 
-V5에서는 기존 태그의 기록을 사용했다. 저장소 루트에서 `python3 docs/portfolio/check.py`로 순서별 결과와 수치, 문서 링크를 확인할 수 있다. PDF는 HTML을 Chrome에서 A4로 인쇄해 네 쪽을 렌더링한 뒤 한글과 표를 확인했다. MP4는 H.264로 인코딩해 72초 전체를 디코딩하고 여덟 장면을 검수했다. OCI 장애 시험이나 부하 시험은 반복하지 않았다.
+저장소 루트에서 `python3 docs/portfolio/check.py`로 조회 순서와 측정 수치, 문서 링크를 확인할 수 있다. 이번 자료 갱신에는 기존 OCI 측정 기록을 사용했다.
