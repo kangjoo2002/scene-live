@@ -1,0 +1,6 @@
+observations 1058 candidates 1851 {'separate': 1578, 'review': 229, 'match': 44}
+coordinate {'TP': 12, 'FP': 12, 'FN': 0, 'TN': 0}
+similarity {'TP': 10, 'FP': 4, 'FN': 2, 'TN': 8}
+conservative {'TP': 10, 'FP': 0, 'FN': 2, 'TN': 12}
+안동 ['andong-ungbu', 'andong-baekjo'] shared
+성남 ['sn-stadium', 'sn-stream'] withhold
