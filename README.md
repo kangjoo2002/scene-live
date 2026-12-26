@@ -14,6 +14,14 @@ Java 21 · Spring Boot · PostgreSQL / PostGIS · MapLibre GL JS
 
 [의성 좌표 6개 보기](docs/uiseong.png) · [검사 비용과 한계](docs/venue-quality.md) · [정정 재현 코드](bench/quality/replay.py)
 
+## 축제 두 회차가 같은 좌표에 찍혔습니다
+
+성남에서는 운동장과 탄천 공연에 같은 주소가 적혀 있어 위치 안내를 보류했습니다. 안동에서는 같은 건물 안의 두 홀이어서 핀 하나에서 각각 선택할 수 있게 했습니다.
+
+수작업으로 구분한 24쌍에서 이름 유사도 기준은 대공연장과 소공연장 등 4쌍을 잘못 합쳤습니다. 주소·거리·이름을 함께 확인하자 잘못 합친 사례는 없었지만 건물명을 생략한 2쌍을 놓쳤습니다.
+
+[장소 판별 실험](docs/venue-identity.md) · [쌍별 결과](results/summary/venues/evaluated.csv) · [로컬 지도에서 보기](http://127.0.0.1:18080/?demo=venues)
+
 ## 공간 데이터 정합성
 
 ![두 타일의 공연 중복과 누락을 재현하고 버전 검사로 복구하는 12초 미리보기](docs/portfolio/preview.gif)

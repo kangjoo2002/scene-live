@@ -1,7 +1,8 @@
 const $ = id => document.getElementById(id);
+const venuesDemo = new URLSearchParams(location.search).get('demo') === 'venues';
 const map = new maplibregl.Map({
   container: 'map', center: [126.92, 37.551], zoom: 15, maxZoom: 19,
-  maxBounds: [[126.7, 37.4], [127.3, 37.75]], dragRotate: false,
+  maxBounds: venuesDemo ? [[124,33],[132,39]] : [[126.7, 37.4], [127.3, 37.75]], dragRotate: false,
   attributionControl: false,
   style: {
     version: 8,
@@ -55,12 +56,13 @@ function render(pins) {
     $('list').append(element('p', '이 영역과 시각에 진행 중인 일정이 없습니다.'));
     selected = null;
   }
+  const groups = new Map();
   pins.forEach((pin, index) => {
     const row = element('article', '');
     const button = element('button', '', 'place');
     const info = element('span', '');
     info.append(element('b', pin.label), element('small', pin.address),
-      element('small', pin.programs.map(programText).join(' · ') || '세부 시간 미확인', 'status'));
+      element('small', pin.description || pin.programs.map(programText).join(' · ') || '세부 시간 미확인', 'status'));
     button.append(element('span', index + 1, 'number'), info);
     const details = element('div', '', 'details');
     if (pin.alias) details.append(element('span', '다른 표기 · ' + pin.alias));
@@ -68,27 +70,39 @@ function render(pins) {
     row.append(button, details);
     $('list').append(row);
 
-    const marker = element('button', '', 'pin');
-    marker.setAttribute('aria-label', pin.label);
-    marker.append(element('span', index + 1), element('b', pin.label));
-    markers.push(new maplibregl.Marker({element: marker, anchor: 'bottom'})
-      .setLngLat(point(pin)).addTo(map));
+    // Keep separate place IDs, even when the venue records share one building point.
+    const key = point(pin).join(',');
+    if (!groups.has(key)) groups.set(key, {marker: element('button', '', 'pin'), items: []});
+    const {marker, items} = groups.get(key);
     function select() {
       selected = pin.id;
       document.querySelectorAll('article.active, .pin.active').forEach(el => el.classList.remove('active'));
       row.classList.add('active');
       marker.classList.add('active');
+      if (items.length > 1) marker.querySelector('b').textContent = pin.label;
     }
-    if (selected === pin.id) select();
-    marker.onclick = () => {
-      select();
-      row.scrollIntoView({block: 'nearest'});
-    };
+    items.push({pin, index, select, row});
     button.onclick = () => {
       select();
       map.easeTo({center: point(pin), zoom: Math.max(map.getZoom(), 16), duration: 350});
     };
   });
+  for (const {marker, items} of groups.values()) {
+    const {pin, index} = items[0];
+    const many = items.length > 1;
+    marker.setAttribute('aria-label', items.map(item => item.pin.label).join(', '));
+    marker.append(element('span', many ? items.length + '곳' : index + 1),
+      element('b', many ? '공연장 선택' : pin.label));
+    markers.push(new maplibregl.Marker({element: marker, anchor: 'bottom'})
+      .setLngLat(point(pin)).addTo(map));
+    items.find(item => item.pin.id === selected)?.select();
+    marker.onclick = () => {
+      const current = items.findIndex(item => item.pin.id === selected);
+      const next = items[(current + 1) % items.length];
+      next.select();
+      next.row.scrollIntoView({block: 'nearest'});
+    };
+  }
 }
 
 const mode = new URLSearchParams(location.search).get('mode');
@@ -290,7 +304,7 @@ function transferDemo() {
   $('source').hidden = true;
   $('date').textContent = '홍대  /  합성 공연 · 2031. 01. 01.';
   $('title').textContent = '공연장 이전 실험';
-  document.querySelector('.archive').textContent = '실험 화면';
+  document.querySelector('.archive').remove();
   document.querySelector('nav').replaceChildren(...['G','R','P'].map((key,i)=>{
     const b=element('button',['전체 조회','버전 검사','버전 고정'][i]);
     b.setAttribute('aria-pressed',mode===key);
@@ -305,6 +319,58 @@ function transferDemo() {
   $('reset').click();
 }
 
+async function venueExamples() {
+  document.title = 'SCENE LIVE · 같은 좌표의 공연장';
+  document.querySelector('.archive').remove();
+  const response = await fetch('/venues.json');
+  if (!response.ok) throw Error();
+  const cases = await response.json();
+  const nav = document.querySelector('nav');
+  nav.replaceChildren();
+  function show(entry) {
+    const shared = entry.decision === 'shared';
+    selected = null;
+    for (const button of nav.querySelectorAll('button'))
+      button.setAttribute('aria-pressed', button.textContent === entry.city);
+    $('title').textContent = entry.title;
+    $('date').textContent = entry.city + (shared ? ' · 한 건물, 두 공연장' : ' · 위치 확인 필요');
+    $('source').textContent = '확인 근거 ↗';
+    $('source').href = entry.source;
+    $('publication').hidden = false;
+    $('publication').textContent = entry.reason;
+    $('reset').hidden = !shared;
+    $('schedule').replaceChildren();
+    const [lon, lat] = entry.point;
+    if (shared) {
+      guide = {pins:entry.pins.map(pin => ({...pin, lon, lat, address:entry.address,
+        source:entry.source, description:pin.day + ' · ' + pin.show}))};
+      render(guide.pins);
+      reset();
+    } else {
+      guide = null;
+      render([]);
+      $('count').textContent = '개최지 확인 · 현장 좌표 보류';
+      $('list').replaceChildren(...entry.pins.map(pin => {
+        const row = element('article', '', 'place');
+        row.append(element('small', pin.day), element('b', pin.label));
+        return row;
+      }));
+      map.jumpTo({center:entry.point, zoom:11});
+      $('schedule').append(element('h2','원본에 공통으로 적힌 주소'),element('small',entry.address));
+    }
+  }
+  for (const entry of cases) {
+    const button = element('button',entry.city);
+    button.onclick = () => show(entry);
+    nav.append(button);
+  }
+  const home = element('button','서울 지도');
+  home.onclick = () => location.href = '/';
+  nav.append(home);
+  show(cases[0]);
+}
+
 map.on('moveend', refresh);
 if (['G','R','P'].includes(mode) && new URLSearchParams(location.search).get('demo')==='transfer') transferDemo();
+else if (venuesDemo) venueExamples().catch(() => $('list').textContent = '검수 자료를 불러오지 못했습니다.');
 else openEvent(false);
